@@ -9,11 +9,12 @@
 - Anglické slovíčko je součástí běžných úkolů, s hlasovým přehráním.
 - Pokrok se ukládá v localStorage. Záloha a obnova JSON v rodičovském nastavení.
 - Bez účtu, reklam, analytických skriptů, knihoven nebo externích obrazových zdrojů.
-- Český a anglický hlas používají SpeechSynthesis zařízení; dostupnost se liší podle prohlížeče. Všechny úkoly mají také text a obrázky.
+- 179 pevných hlasových nahrávek: česká Kora (143) a anglická slovíčka (36). Klidnější tempo, sjednocená hlasitost, opakování a zastavení. Během hry se nepoužívá hlasový generátor zařízení.
+- Vlastní velké vektorové ilustrace nástrojů, předmětů, navigace a dějových obrázků; vzhled nezávisí na emoji fontu telefonu.
 
 ## Spuštění a sestavení
 
-Otevřete `index.html` nebo `Dinostopy-4.html`. Oba jsou samostatné soubory, které obsahují CSS, kresby a herní kód.
+Webová verze `index.html` používá nahrávky ze složky `assets/audio`. Pro hraní bez internetu otevřete samostatný `Dinostopy-4.html`, který obsahuje i všechny zvuky.
 
 ```sh
 python3 build.py
@@ -21,9 +22,11 @@ python3 -m http.server 4173
 node tests/game.test.cjs
 ```
 
-Zdrojové soubory: `art.js` (původní kresby), `content.js` (lokality a generátory), `app.js` (hraní a ukládání), `game.css` (vzhled).
+Zdrojové soubory: `art.js` (původní kresby), `illustrations.js` (nové ilustrace), `content.js` (lokality a generátory), `narrations.js` (mluvené scénáře), `audio.js` (přehrávání), `app.js` (hraní a ukládání), `game.css` (vzhled).
 
-Testy kontrolují 12 600 variant úloh ve třech obtížnostech, průchod všemi 84 úkoly, odemykání nástrojů, počty vylíhnutých dinosaurů, chybné odpovědi, opakované odměny, tréninkové opakování a obnovu úložiště.
+Nahrávky byly vytvořeny hlasy Microsoft `cs-CZ-VlastaNeural` (tempo −10 %) a `en-GB-SoniaNeural` (−12 %) přes edge-tts 7.4.2. Manifest uchovává přesný text, hlas a kontrolní součet. Pro nové texty spusťte `node scripts/collect_audio.cjs`, poté `python scripts/generate_audio.py` v prostředí s edge-tts a ffmpeg. Generátor vynechá existující nahrávky. Hlasitost se vyrovnává k −18 LUFS; zvuk je MP3, mono, 24 kHz, 64 kb/s.
+
+Testy kontrolují 12 600 variant úloh ve třech obtížnostech, průchod všemi 84 úkoly, odemykání nástrojů, počty vylíhnutých dinosaurů, chybné odpovědi, opakované odměny, tréninkové opakování a obnovu úložiště. Navíc ověřují 44 400 odkazů na nahrávky a průběh přehrávání včetně zastavení, přerušení, změny stránky, ztlumení a odmítnutého automatického přehrání.
 
 ## Vzdělávací poznámky
 

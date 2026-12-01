@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
-const root=path.join(__dirname,'..'),source=['art.js','content.js','app.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n');
-function setup(saved=null,brokenStorage=false){const nodes=new Map(),handlers={},timers=[];const node=()=>({innerHTML:'',textContent:'',style:{},dataset:{},classList:{add(){}},setAttribute(){},focus(){},appendChild(){},remove(){},querySelector(){return node()},click(){},addEventListener(){}});const document={querySelector:s=>{if(!nodes.has(s))nodes.set(s,node());return nodes.get(s)},createElement:node,body:node(),addEventListener:(n,f)=>handlers[n]=f};let store=saved;const sandbox={document,window:{scrollTo(){}},localStorage:{getItem(){if(brokenStorage)throw Error('denied');return store},setItem(k,v){if(brokenStorage)throw Error('denied');store=v}},console,setTimeout:f=>(timers.push(f),timers.length),clearTimeout(){},Blob,URL};const context=vm.createContext(sandbox);vm.runInContext(source,context);return {run:s=>vm.runInContext(s,context),click:(action,id,key)=>{let el=node();el.dataset={action,id:String(id),key};el.closest=()=>el;handlers.click({target:el});},saved:()=>store,nodes,timers};}
+const root=path.join(__dirname,'..'),manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/audio/manifest.json'),'utf8')),source=['art.js','content.js','illustrations.js','narrations.js','audio.js','app.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n');
+function setup(saved=null,brokenStorage=false){const nodes=new Map(),handlers={},timers=[];const node=()=>({innerHTML:'',textContent:'',style:{},dataset:{},classList:{add(){},toggle(){}},setAttribute(){},focus(){},appendChild(){},remove(){},querySelector(){return node()},click(){},addEventListener(){}});const document={querySelector:s=>{if(!nodes.has(s))nodes.set(s,node());return nodes.get(s)},querySelectorAll:()=>[],createElement:node,body:node(),addEventListener:(n,f)=>handlers[n]=f};let store=saved;class MockAudio{pause(){this.paused=true;}play(){this.paused=false;this.calls=(this.calls||0)+1;return this.reject?Promise.reject(Error('blocked')):Promise.resolve();}}const sandbox={Audio:MockAudio,AUDIO_SOURCES:Object.fromEntries(manifest.map(c=>[c.key,c.file])),document,window:{scrollTo(){}},localStorage:{getItem(){if(brokenStorage)throw Error('denied');return store},setItem(k,v){if(brokenStorage)throw Error('denied');store=v}},console,setTimeout:f=>(timers.push(f),timers.length),clearTimeout(){},Blob,URL};const context=vm.createContext(sandbox);vm.runInContext(source,context);return {run:s=>vm.runInContext(s,context),click:(action,id,key)=>{let el=node();el.dataset={action,id:String(id),key};el.closest=()=>el;handlers.click({target:el});},saved:()=>store,nodes,timers};}
 const g=setup();let count=0;
 for(let level=0;level<3;level++)for(let loc=0;loc<14;loc++)for(let step=0;step<6;step++)for(let seed=0;seed<50;seed++){let t=JSON.parse(g.run(`JSON.stringify(makeTask(${loc},${step},${level},${seed}))`));count++;if(t.options){assert.equal(t.options.filter(o=>o.correct).length,1);assert.equal(t.options.length,level===0?3:4);assert.equal(new Set(t.options.map(o=>JSON.stringify([o.label,o.icon,o.visual,o.dino]))).size,t.options.length);}if(t.type==='math'){let sum=t.values[0];t.ops.forEach((op,i)=>sum=op==='+'?sum+t.values[i+1]:sum-t.values[i+1]);assert.equal(sum,t.answer);assert.ok(sum>=0);assert.equal(t.options.find(o=>o.correct).number,sum);}if(t.type==='difference'){let actual=t.left.map((v,i)=>JSON.stringify(v)!==JSON.stringify(t.right[i])?i:-1).filter(i=>i>=0);assert.deepEqual([...t.changed].sort(),actual.sort());assert.equal(actual.length,level+2);}if(t.cards)assert.deepEqual(t.cards.map(c=>c.rank).sort(),Array.from({length:t.cards.length},(_,i)=>i));if(t.type==='memory')for(let icon of new Set(t.deck))assert.equal(t.deck.filter(x=>x===icon).length,2);}
 assert.equal(g.run('unlocked(0)'),true);for(let i=1;i<14;i++)assert.equal(g.run(`unlocked(${i})`),false);
@@ -14,3 +14,31 @@ const broken=setup(null,true);assert.equal(broken.run('storageOK'),false);broken
 const malformed=setup('{bad');assert.equal(malformed.run('total()'),0);
 const invalid=setup(JSON.stringify({version:4,done:[-4,100,1.8,'6'],level:99,seed:'<script>',paint:[900]}));assert.equal(invalid.run('state.done[0]'),0);assert.equal(invalid.run('state.done[1]'),6);assert.equal(invalid.run('state.level'),1);
 console.log(`PASS: ${count} generated task variants; full 84-task expedition; tools, hatchlings, wrong answers, replay, save/reload and unavailable storage.`);
+// Every generated variant must have recordings for its wording, clues and English word.
+const clipKeys=new Set(manifest.map(e=>e.key));
+let spoken=0;
+for(let level=0;level<3;level++)for(let loc=0;loc<14;loc++)for(let step=0;step<6;step++)for(let seed=0;seed<50;seed++){
+ const lines=JSON.parse(g.run(`(()=>{const t=makeTask(${loc},${step},${level},${seed});return JSON.stringify([...taskNarration(t,true).map(x=>audioKey(x)),audioKey(t.hint),audioKey(t.word[0],'en-GB'),...(t.type==='letters'?[audioKey(t.text)]:[])]);})()`));
+ for(const key of lines){assert.ok(clipKeys.has(key),`Missing recording ${key}`);spoken++;}
+}
+const markup=g.run('illustrateMarkup(\'<button aria-label="🥚"><span>🥚</span></button>\')');
+assert.ok(markup.includes('aria-label="🥚"'),'attributes stay intact');assert.ok(markup.includes('<svg'),'objects become vector illustrations');
+assert.notEqual(g.run('storyArt("fossil-buried")'),g.run('storyArt("fossil-rock")'),'chronological stages remain visually distinct');
+async function audioTests(){
+ const p=setup();
+ const queue=p.run('playNarration([NARRATION.ready,NARRATION.success])');
+ assert.equal(p.run('narratorAudio.calls'),1);
+ p.run('narratorAudio.onended()');await Promise.resolve();assert.equal(p.run('narratorAudio.calls'),2);
+ p.run('narratorAudio.onended()');assert.equal(await queue,true);assert.equal(p.run('narrationActive'),false);
+ const cancelled=p.run('playNarration([NARRATION.ready,NARRATION.success])');
+ p.run('stopSound()');assert.equal(await cancelled,false);assert.equal(p.run('narratorAudio.paused'),true);assert.equal(p.run('narratorAudio.calls'),3);
+ const interrupted=p.run('playNarration([NARRATION.ready,NARRATION.success])');
+ const replacement=p.run('speak("egg","en-GB",true)');assert.equal(await interrupted,false);assert.equal(p.run('narratorAudio.src'),manifest.find(c=>c.key==='en-GB|egg').file);
+ p.run('narratorAudio.onended()');assert.equal(await replacement,true);
+ p.run('state.sound=false');const before=p.run('narratorAudio.calls');assert.equal(await p.run('speak(NARRATION.ready)'),false);assert.equal(p.run('narratorAudio.calls'),before);
+ const forced=p.run('speak(NARRATION.ready,"cs-CZ",true)');p.run('narratorAudio.onended()');assert.equal(await forced,true);
+ p.run('state.sound=true;narratorAudio.reject=true');assert.equal(await p.run('speak(NARRATION.ready)'),false);assert.equal(p.run('narrationActive'),false);
+ p.run('narratorAudio.reject=false');const navigation=p.run('speak(NARRATION.ready)');p.click('bag');assert.equal(await navigation,false);assert.equal(p.run('narratorAudio.paused'),true);
+ console.log(`PASS: ${spoken} narration references; sequential audio, cancellation, replacement, mute, manual replay, playback rejection and navigation; vector markup.`);
+}
+audioTests().catch(e=>{console.error(e);process.exitCode=1;});
