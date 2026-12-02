@@ -20,11 +20,13 @@ Webová verze `index.html` používá nahrávky ze složky `assets/audio`. Pro h
 python3 build.py
 python3 -m http.server 4173
 node tests/game.test.cjs
+python3 tests/voice_locale.py
+python3 tests/audio_assets.py
 ```
 
 Zdrojové soubory: `art.js` (původní kresby), `illustrations.js` (nové ilustrace), `content.js` (lokality a generátory), `narrations.js` (mluvené scénáře), `audio.js` (přehrávání), `app.js` (hraní a ukládání), `game.css` a `kids.css` (vzhled).
 
-Nahrávky byly vytvořeny hlasy Microsoft `en-US-EmmaMultilingualNeural` pro češtinu (tempo 0 %, výška +2 Hz) a `en-GB-SoniaNeural` (−12 %) přes edge-tts 7.4.2. Manifest uchovává přesný text, hlas a kontrolní součet. Pro nové texty spusťte `node scripts/collect_audio.cjs`, poté `python scripts/generate_audio.py` v prostředí s edge-tts a ffmpeg. Generátor vynechá existující nahrávky. Hlasitost se vyrovnává k −18 LUFS; zvuk je MP3, mono, 24 kHz, 64 kb/s.
+Nahrávky byly vytvořeny hlasy Microsoft `cs-CZ-VlastaNeural` pro češtinu (tempo −3 %, přirozená výška +0 Hz) a `en-GB-SoniaNeural` (−12 %) přes edge-tts 7.4.2. Manifest uchovává přesný text, hlas a kontrolní součet. Pro nové texty spusťte `node scripts/collect_audio.cjs`, poté `python scripts/generate_audio.py` v prostředí s edge-tts a ffmpeg. Generátor vynechá existující nahrávky. České názvy souborů zahrnují identitu hlasu, tempo a výšku, takže změna hlasu vytvoří nové adresy a obejde starou mezipaměť. Generátor i sestavení odmítnou hlas s jiným jazykovým kódem než text. Hlasitost se vyrovnává k −18 LUFS; zvuk je MP3, mono, 24 kHz, 64 kb/s.
 
 Testy kontrolují 12 600 variant úloh ve třech obtížnostech, průchod všemi 84 úkoly, odemykání nástrojů, počty vylíhnutých dinosaurů, chybné odpovědi, opakované odměny, tréninkové opakování a obnovu úložiště. Navíc ověřují odkazy na nahrávky a průběh přehrávání včetně zastavení, přerušení, změny stránky, ztlumení a odmítnutého automatického přehrání.
 

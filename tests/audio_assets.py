@@ -5,6 +5,7 @@ import hashlib,json,subprocess,re
 root=Path(__file__).resolve().parents[1]
 clips=json.loads((root/'assets/audio/manifest.json').read_text())
 def check(clip):
+ assert clip['voice'].startswith(clip['lang']+'-'),('Voice language mismatch',clip['key'],clip['voice'])
  p=root/clip['file'];data=p.read_bytes()
  assert len(data)==clip['bytes'] and hashlib.sha256(data).hexdigest()==clip['sha256'],p
  assert clip['duration']>.35

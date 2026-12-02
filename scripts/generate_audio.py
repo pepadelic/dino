@@ -6,6 +6,9 @@ ROOT=Path(__file__).resolve().parents[1]
 async def main():
  parser=argparse.ArgumentParser();parser.add_argument('--limit',type=int);parser.add_argument('--force',action='store_true');args=parser.parse_args()
  entries=json.loads((ROOT/'assets/audio/manifest.json').read_text());pending=entries[:args.limit] if args.limit else entries
+ for entry in entries:
+  if not entry['voice'].startswith(entry['lang']+'-'):
+   raise ValueError('Voice language mismatch: '+entry['key'])
  semaphore=asyncio.Semaphore(2);completed=0
  async def generate(entry):
   nonlocal completed

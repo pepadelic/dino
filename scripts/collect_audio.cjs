@@ -2,7 +2,23 @@ const fs=require('fs'),vm=require('vm'),path=require('path'),crypto=require('cry
 const root=path.join(__dirname,'..'),ctx=vm.createContext({});
 vm.runInContext(['art.js','content.js','narrations.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n'),ctx);
 const run=s=>JSON.parse(vm.runInContext('JSON.stringify('+s+')',ctx)),entries=new Map();
-function add(text,lang='cs-CZ'){if(!text)return;const key=lang+'|'+text.trim().replace(/\s+/g,' ');if(entries.has(key))return;const id=crypto.createHash('sha256').update(lang==='cs-CZ'?key+'|Emma-playful-v1':key).digest('hex').slice(0,16);entries.set(key,{key,text:lang==='cs-CZ'&&/^[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]+$/.test(text)?text.toLocaleLowerCase('cs'):text,lang,voice:lang==='cs-CZ'?'en-US-EmmaMultilingualNeural':'en-GB-SoniaNeural',rate:lang==='cs-CZ'?'+0%':'-12%',pitch:lang==='cs-CZ'?'+2Hz':'+0Hz',file:'assets/audio/'+id+'.mp3'});}
+// Czech narration must use a Czech-native voice. English vocabulary has its own voice.
+const voices={
+ 'cs-CZ':{voice:'cs-CZ-VlastaNeural',rate:'-3%',pitch:'+0Hz'},
+ 'en-GB':{voice:'en-GB-SoniaNeural',rate:'-12%',pitch:'+0Hz'}
+};
+function add(text,lang='cs-CZ'){
+ if(!text)return;
+ const key=lang+'|'+text.trim().replace(/\s+/g,' ');
+ if(entries.has(key))return;
+ const config=voices[lang];
+ if(!config||!config.voice.startsWith(lang+'-'))throw new Error('Voice must match narration language: '+lang);
+ // Include Czech voice settings in asset identity so cached recordings cannot keep an old accent.
+ // Preserve existing English filenames: their voice and settings have not changed.
+ const identity=lang==='cs-CZ'?key+'|'+JSON.stringify(config):key;
+ const id=crypto.createHash('sha256').update(identity).digest('hex').slice(0,16);
+ entries.set(key,{key,text:lang==='cs-CZ'&&/^[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]+$/.test(text)?text.toLocaleLowerCase('cs'):text,lang,...config,file:'assets/audio/'+id+'.mp3'});
+}
 Object.values(run('NARRATION')).forEach(s=>add(s));Object.values(run('SPOKEN_TASKS')).forEach(s=>add(s));
 run('Object.values(TYPE_INFO).map(x=>x[2])').forEach(s=>add(s));
 run('LOCATIONS').forEach(l=>{add(l.story);add(l.fact)});

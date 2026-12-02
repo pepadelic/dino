@@ -3,6 +3,9 @@ import json,base64
 p=Path(__file__).parent
 css=(p/'game.css').read_text()+'\n'+(p/'kids.css').read_text()
 manifest=json.loads((p/'assets/audio/manifest.json').read_text())
+for entry in manifest:
+ if not entry['voice'].startswith(entry['lang']+'-'):
+  raise ValueError('Voice language mismatch: '+entry['key'])
 shared='\n'.join((p/f).read_text() for f in ['art.js','content.js','illustrations.js','narrations.js'])
 player='\n'.join((p/f).read_text() for f in ['audio.js','app.js'])
 js=shared+'\nconst AUDIO_SOURCES='+json.dumps({e['key']:e['file'] for e in manifest},ensure_ascii=False)+';\n'+player
