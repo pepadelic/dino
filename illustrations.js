@@ -121,3 +121,20 @@ function natureScene(id){
  if(id==='sea-sand')props='<path d="M3 86Q46 61 92 89T177 86V118Q177 137 158 137H22Q3 137 3 118Z" fill="#dfc18a"/><path d="M16 103Q49 86 80 108M104 119l43-5" fill="none" stroke="#b89b69" stroke-width="4"/>';
  return `<svg class="nature-scene" viewBox="0 0 180 140" aria-hidden="true">${background}${id==='sea-cave'?props:''}${displayAnimal}${id!=='sea-cave'?props:''}${surface?'<path d="M130 20q9-10 22-1M150 28l15-2" fill="none" stroke="#8ab2bf" stroke-width="3" stroke-linecap="round"/>':''}</svg>`;
 }
+
+// Tools are shown doing useful work, not just as inventory labels.
+function toolScene(key){
+ const bone='<path d="M95 93q-13-14-19-3q-5 11 8 14l76 10q13 15 19 3q4-12-10-14l-70-11q8-9-4-10" fill="#fff0c8" stroke="#877453" stroke-width="3"/>';
+ const art=(icon,x,y,w=90)=>`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 120 120"><g stroke="#365851" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ILLUSTRATIONS[icon]||''}</g></svg>`;
+ const scene={
+ pick:`<path d="M72 133l-20-55 37-33 48 5 30 55-24 30Z" fill="#9ba99f" stroke="#577064" stroke-width="4"/><path d="M113 49l-19 38 23 4-19 42" stroke="#fff5cc" stroke-width="7" fill="none"/>${art('⛏️',126,10,115)}<path d="M174 117l16-8 9 15-15 9Z" fill="#9ba99f"/>`,
+ brush:`<path d="M28 116q110-50 249 4v24H28Z" fill="#dfc38b"/>${bone}<path d="M62 107l-17 3M61 120l-12 5M191 116l21 7M201 102l15 5" stroke="#b89451" stroke-width="4"/>${art('🖌️',137,5,110)}`,
+ rope:`<path d="M28 140L102 51L164 139M145 140L225 33L288 140" fill="#a6b1a0" stroke="#6a7d64" stroke-width="3"/><path d="M101 48Q157 121 225 30" fill="none" stroke="#db984b" stroke-width="9"/>${art('🪢',104,15,80)}`,
+ goggles:`${art('👩‍🔬',100,7,132)}${art('🥽',117,42,94)}<path d="M65 41l14 9-9 16-14-8M251 72l11 9-12 14-12-11" fill="#9ea995"/><path d="M86 72l14 5M229 87l-12 3" stroke="#e8b445" stroke-width="5"/>`,
+ dive:`<path d="M22 64q20-13 40 0t40 0t40 0t40 0t40 0t40 0v80H22Z" fill="#81cadf"/>${art('🤿',113,32,105)}<circle cx="231" cy="50" r="9" fill="#e8faff" stroke="#60afc3" stroke-width="3"/><circle cx="247" cy="27" r="5" fill="#e8faff"/>`,
+ plaster:`<rect x="48" y="43" width="218" height="95" rx="21" fill="#d6ad76"/>${bone}<path d="M119 61l-14 68M139 63l-13 68M159 66l-12 67" stroke="#fffbec" stroke-width="17"/>`,
+ lens:`${bone}${art('🔎',129,19,123)}<path d="M164 51l15 5M160 65l17 6M168 81l14 5" stroke="#755f43" stroke-width="4"/>`,
+ compass:`${art('🗺️',55,14,146)}<path d="M90 110l30-22 31 8 18-39" stroke="#dd8f4a" stroke-width="5" stroke-dasharray="6 7" fill="none"/>${art('🧭',165,23,112)}`
+ }[key];
+ return `<svg class="tool-scene" viewBox="0 0 320 160" role="img" aria-label="${TOOL_GUIDE[key].label}"><rect x="3" y="3" width="314" height="154" rx="23" fill="${key==='dive'?'#e3f7ff':'#edf4df'}"/>${scene}</svg>`;
+}

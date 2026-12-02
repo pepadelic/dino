@@ -1,5 +1,7 @@
 /* Conversational, brief prompts. Details are available on request. */
 const NARRATION={
+mazeWall:'Tady je zeď. Oprav zvýrazněnou šipku a zkusíme to znovu!',
+mazeShort:'Ještě nejsme u hnízda. Uprav šipky a spusť cestu znovu!',
 intro:'Ahoj! Já jsem Kora. Hele, dinosauří vajíčko! Pojď ho se mnou prozkoumat!',
 map:'Kam vyrazíme? Ťukni na žluté tlačítko a jdeme!',
 bag:'To je náš batoh! Co si vezmeme na další výpravu?',
@@ -21,6 +23,10 @@ choices:'Poslechni si obrázky zleva doprava.',
 englishHelp:'Tenhle obrázek patří ke slovu. Poslechni si ho a zkus ho najít.',
 };
 const SPOKEN_TASKS={
+maze:'Pomůžeme tyranosaurovi k vajíčku! Naklikej nejdřív celou cestu. Jedna šipka je jeden krok. Pak ťukni na Spustit cestu!',
+mirror:'Dokreslíme zrcadlový obrázek! Ťukej do prázdné mřížky. Každý lístek bude stejně daleko od prostřední čáry.',
+nest:'Připrav hnízdo podle obrázku! Plus přidává vajíčko, mínus ho odebírá. Až budeš mít hotovo, zkontroluj hnízdo.',
+geography:'Vypravíme se kolem světa! Najdi světadíl na mapě.',
 english:'Poslechni si anglicky a najdi obrázek!',
 pattern:'Co patří místo otazníku? Ťukni na obrázek!',
 math:'Kolik vajíček? Spočítej je a vyber číslo!',
@@ -37,4 +43,4 @@ dig:'Pod pískem jsou kosti! Vyber jemný nástroj a očisti je.',
 classify:'Který obrázek patří ke značkám?',
 };
 function taskNarration(t){if(t.type==='english')return [SPOKEN_TASKS.english,{text:t.word[0],lang:'en-GB'}];const clips=t.scenario?[t.scenario]:[SPOKEN_TASKS[t.type]];if(t.type==='classify'){clips.push('Barva: '+PAL[t.target.color].cs+'.');if(t.level>0)clips.push('Tvar: '+['kruh','trojúhelník','čtverec'][t.target.shape]+'.');if(t.level===2)clips.push('Velikost: '+(t.target.size===45?'malý':'velký')+'.');}return clips;}
-function rewardNarration(){const r=lastReward;return [r.hatch?NARRATION.hatch:r.newTool?NARRATION.newTool:r.finished?NARRATION.finished:[NARRATION.success,NARRATION.success2,NARRATION.success3][total()%3]];}
+function rewardNarration(){const r=lastReward;return [...(task?.type==='geography'?[CONTINENTS[task.continent].name]:[]),r.hatch?NARRATION.hatch:r.newTool?NARRATION.newTool:r.finished?NARRATION.finished:[NARRATION.success,NARRATION.success2,NARRATION.success3][total()%3]];}

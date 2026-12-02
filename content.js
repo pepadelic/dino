@@ -18,6 +18,9 @@ const LOCATIONS=[
 {id:'evolution',title:'Les proměn',place:'Laboratoř dávného života',chapter:3,dino:2,pos:[37,38],needs:['lens','compass'],reward:null,icon:'🪶',story:"Co mají společného dinosaurus a vrabec? Pojď to objevit!",fact:'Ptáci jsou žijící dinosauři. Evoluce probíhá v populacích po mnoho generací, ne proměnou jednoho zvířete.',types:['nature','matrix','order','english','difference','letters']},
 {id:'museum',title:'Muzeum velkých objevů',place:'Závěr příběhu',chapter:3,dino:1,pos:[66,59],needs:['lens','compass','plaster'],all:true,reward:null,icon:'🏛️',story:"Tolik objevů! Teď jim společně připravíme muzeum.",fact:'Každý nález má svůj příběh: důležité je místo, vrstva horniny i pečlivé poznámky.',types:['matrix','math','english','difference','order','nature']}
 ];
+// Keep the original six stops and their tool milestone so older saves retain every earned tool.
+for(const location of LOCATIONS)location.types.push('maze','mirror','geography','nest','maze','english');
+const SITE_STEPS=12,TOOL_STEP=6,TOTAL_TASKS=LOCATIONS.length*SITE_STEPS,MAX_BABIES=Math.floor(TOTAL_TASKS/3);
 const TYPE_INFO={"english":["Poslechni a najdi", "Který obrázek slyšíš?", "Poslechni si slovo a najdi stejný obrázek."],"classify": ["Najdi podle značek", "Vyber obrázek podle všech značek.", "Zkus jednu značku po druhé: barvu, tvar a velikost."], "pattern": ["Co patří dál?", "Ťukni na chybějící obrázek.", "Řekni si obrázky v řadě. Co se opakuje?"], "math": ["Kolik vajíček?", "Spočítej a vyber číslo.", "Plus přidává, mínus ubírá. Počítej zleva."], "letters": ["Které písmenko chybí?", "Doplň písmenko.", "Řekni slovo pomalu. Co slyšíš na prázdném místě?"], "difference": ["Najdi rozdíly", "Ťukej na změny vpravo.", "Zkus porovnat jeden řádek. Pak další."], "order": ["Co bylo nejdřív?", "Ťukej na obrázky podle příběhu.", "Najdi začátek. Co se stane hned potom?"], "tool": ["Co si vezmeme?", "Vyber nástroj.", "Co nález potřebuje? Jemný štětec, nebo jinou pomoc?"], "size": ["Seřaď od malého k velkému", "Ťukej od nejmenšího.", "Najdi nejmenšího. Pak o kousek většího."], "matrix": ["Co sem patří?", "Doplň prázdné místo.", "Sleduj tvary a barvy v řádcích i sloupcích."], "nature": ["Přírodní záhada", "Vyber obrázek.", "Co ti napoví obrázky? Možnosti si můžeš poslechnout."], "shadow": ["Čí je to stín?", "Najdi stejný tvar těla.", "Koukni na krk, hlavu a ocas."], "memory": ["Najdi dvojice", "Otoč vždy dvě kartičky.", "Pamatuješ si, kde byl stejný obrázek?"], "dig": ["Co je pod pískem?", "Vyber nástroj a očisti písek.", "Na křehkou kost jemně. Zkus štětec."]};
 const WORDS=[['VEJCE','🥚','egg'],['KOST','🦴','bone'],['LIST','🍃','leaf'],['RYBA','🐟','fish'],['MAPA','🗺️','map'],['LUPA','🔎','magnifying glass'],['LÁVA','🌋','lava'],['PERO','🪶','feather'],['ROH','🦏','horn'],['STROM','🌳','tree']];
 const STORIES=[{id:'hatch',cards:[['egg-stage','Vejce v hnízdě'],['crack-stage','Skořápka praská'],['baby-stage','Mládě venku'],['adult-stage','Dospělý dinosaurus']],fact:'Růst jednoho mláděte je vývoj jedince. Evoluce je změna populací v mnoha generacích.'},{id:'fossil',cards:[['fossil-remains','Kosti na zemi'],['fossil-buried','Kosti zasype písek'],['fossil-rock','Vzniká zkamenělina'],['fossil-found','Badatel nález očistí']],fact:'Zkamenění trvá velmi dlouho. Většina pozůstatků se nikdy nestane zkamenělinou.'},{id:'expedition',cards:[['trip-plan','Plán výpravy'],['trip-dig','Odkrytí nálezu'],['trip-clean','Čištění nálezu'],['trip-museum','Nález v muzeu']],fact:'Při skutečném výzkumu tým nejprve zaznamená nález a pečlivě dokumentuje jeho polohu.'},{id:'plant',cards:[['plant-seed','Semínko'],['plant-sprout','Klíček'],['plant-young','Malý stromek'],['plant-tree','Dospělý strom']],fact:'Mladá rostlina potřebuje vhodné podmínky: vodu, světlo a živiny.'}];
@@ -71,6 +74,10 @@ if(type==='nature'){let index=loc===9?7:loc===8?1:loc===11?6:loc===12?(level===0
 if(type==='shadow'){t.target=l.dino;options({dino:t.target,label:animalName(t.target)},shuffled([0,1,2,3,4,5,6,7,8,9,10].filter(x=>x!==t.target),r).map(x=>({dino:x,label:animalName(x)})));t.word=['shadow','stín'];}
 if(type==='memory'){let pool=shuffled(['🥚','🦴','🍃','🐚','🪶','🐟'],r).slice(0,level+2);t.deck=shuffled([...pool,...pool],r);t.word=['pair','dvojice'];}
 if(type==='dig'){t.holes=shuffled(['🦴','🦴','🦴','🪨','🐚','🪨'],r);t.word=['brush','štětec'];}
+if(type==='maze')Object.assign(t,makeMaze(level,r));
+if(type==='mirror'){t.rows=level+3;t.cols=3;t.pattern=Array(t.rows*t.cols).fill(false);shuffled(t.pattern.map((_,i)=>i),r).slice(0,4+level*2).forEach(i=>t.pattern[i]=true);if(t.pattern.every((v,i)=>v===t.pattern[Math.floor(i/t.cols)*t.cols+t.cols-1-i%t.cols])){t.pattern[0]=true;t.pattern[t.cols-1]=false;}t.word=['same','stejný'];}
+if(type==='nest'){let a=int(2,level===0?6:9),b=level?int(1,4):0,subtract=level>0&&r()<.5;if(subtract&&a<b)[a,b]=[b,a];t.values=level?[a,b]:[a];t.ops=level?[subtract?'−':'+']:[];t.answer=subtract?a-b:a+b;if(level===2){const c=int(1,Math.max(1,Math.min(3,t.answer)));if(t.answer>0){t.values.push(c);t.ops.push('−');t.answer-=c;}}t.initial=int(0,Math.min(12,t.answer+3));if(t.initial===t.answer)t.initial=(t.initial+2)%15;t.word=['egg','vejce'];}
+if(type==='geography'){const region=[-1,0,0,3,2,2,4,1,1,1,2,5,-1,-1][loc],target=region<0?int(0,CONTINENTS.length-1):region;t.continent=target;t.geoPlace=region<0?'':l.place.split(' · ')[0];t.geoMode=level===0?'shape':'map';t.scenario=level===0?'Který světadíl je zvýrazněný?':'Najdi na mapě: '+CONTINENTS[target].name+'.';options({continent:target,label:t.geoMode==='shape'?CONTINENTS[target].name:''},CONTINENTS.map((c,i)=>({continent:i,label:t.geoMode==='shape'?c.name:''})).filter(c=>c.continent!==target));t.word=['map','mapa'];t.fact=CONTINENTS[target].fact;}
 return t;}
 function animalName(i){return i===9?'Plesiosaurus':i===10?'Ichtyosaurus':dinos[i];}
 function creature(i,c=null,shadow=false){if(i<9)return beast(i,c||colors[i],0,shadow);let fill=shadow?'#244a42':c||(i===9?'#65aaa9':'#7c9cc2'),body=i===9?'M9 60Q27 52 50 46Q69 36 85 45Q97 41 101 22Q108 8 120 14Q126 23 114 25Q111 52 96 58L116 74L97 72L81 62L59 65L35 80L39 63Q19 68 9 60Z':'M8 49L1 26L24 40Q49 21 82 37L112 40L144 47L110 53Q82 68 50 61L28 66L31 54L8 72L8 49Z';return `<svg viewBox="0 0 150 90" role="img" aria-label="${animalName(i)}"><path d="${body}" fill="${fill}" stroke="#2d5554" stroke-width="2.5" stroke-linejoin="round"/>${i===10?`<path d="M60 36l9-19 12 20M66 56l16 22 8-20" fill="${fill}" stroke="#2d5554" stroke-width="2.5"/>`:''}${shadow?'':`<circle cx="${i===9?116:105}" cy="${i===9?19:44}" r="3" fill="#203a38"/><path d="M${i===9?'112 23l8 0':'112 49l17-1'}" stroke="#203a38" stroke-linecap="round" stroke-width="1.5"/>`}</svg>`;}
@@ -80,3 +87,32 @@ function visualName(v){if(v.kind==='english')return englishDescription(v);return
 function storyArt(icon){return storyScene(icon);}
 // These colours belong to the colouring reward, independently of the task palette.
 const BABY_COLORS=[{name:'Zelená',hex:'#62bf83'},{name:'Modrá',hex:'#62b9ed'},{name:'Žlutá',hex:'#ffd35e'},{name:'Červená',hex:'#ed7c76'},{name:'Fialová',hex:'#ad8cdb'},{name:'Růžová',hex:'#ef9ac3'},{name:'Oranžová',hex:'#eea35b'},{name:'Tmavě zelená',hex:'#326d57'}];
+
+Object.assign(TYPE_INFO,{
+ maze:['T-rex hledá hnízdo','Naplánuj šipky. Pak spusť cestu!','Jedna šipka znamená jedno políčko. Sleduj cestičky a zdi. Nejdřív naplánuj celou cestu, potom ji spusť.'],
+ mirror:['Doplň zrcadlový obrázek','Ťukej do prázdné mřížky.','Začni u prostřední čáry. Každý obrázek patří stejně daleko od ní.'],
+ nest:['Připrav hnízdo','Přidej nebo uber vajíčka podle obrázku.','Spočítej zadání. Plus přidává, mínus ubírá. Pak uprav svoje hnízdo.'],
+ geography:['Najdi světadíl','Prohlédni si mapy.','Sleduj tvar pevniny a její místo na mapě.']
+});
+const CONTINENTS=[
+ {name:'Amerika',paths:[0,1],box:'60 10 375 345',fact:'Ameriku na této mapě tvoří Severní a Jižní Amerika.'},
+ {name:'Evropa',paths:[2],box:geom.boxes[2],fact:'Evropa a Asie spolu sousedí. Česko leží v Evropě.'},
+ {name:'Afrika',paths:[3],box:geom.boxes[3],fact:'Afrika leží jižně od Evropy. Na této mapě ji najdeš uprostřed.'},
+ {name:'Asie',paths:[4],box:geom.boxes[4],fact:'Asie je největší světadíl. Poušť Gobi leží v Asii.'},
+ {name:'Austrálie a Oceánie',paths:[5],box:geom.boxes[5],fact:'Austrálii na této mapě najdeš vpravo dole. Oceánie zahrnuje také mnoho ostrovů.'},
+ {name:'Antarktida',paths:[6],box:geom.boxes[6],fact:'Antarktida leží kolem jižního pólu. Na této mapě ji najdeš úplně dole.'}
+];
+const DIRECTIONS=[{name:'Nahoru',arrow:'↑',dx:0,dy:-1},{name:'Doprava',arrow:'→',dx:1,dy:0},{name:'Dolů',arrow:'↓',dx:0,dy:1},{name:'Doleva',arrow:'←',dx:-1,dy:0}];
+function mazeNeighbour(cell,dir,size){const d=DIRECTIONS[dir],x=cell%size+d.dx,y=Math.floor(cell/size)+d.dy;return x<0||x>=size||y<0||y>=size?-1:y*size+x;}
+function makeMaze(level,r){
+ const size=level+3,start=(size-1)*size,min=[4,6,10][level],max=[6,10,16][level];
+ for(let attempt=0;attempt<100;attempt++){
+  const walls=Array.from({length:size*size},()=>[true,true,true,true]),visited=new Set([start]),stack=[start];
+  while(stack.length){const cell=stack[stack.length-1],dirs=shuffled([0,1,2,3],r).filter(d=>{const n=mazeNeighbour(cell,d,size);return n>=0&&!visited.has(n)});if(!dirs.length){stack.pop();continue}const dir=dirs[0],next=mazeNeighbour(cell,dir,size);walls[cell][dir]=false;walls[next][(dir+2)%4]=false;visited.add(next);stack.push(next);}
+  const paths=Array(size*size).fill(null);paths[start]=[];const queue=[start];for(let q=0;q<queue.length;q++){const cell=queue[q];for(let dir=0;dir<4;dir++)if(!walls[cell][dir]){const next=mazeNeighbour(cell,dir,size);if(paths[next]===null){paths[next]=[...paths[cell],dir];queue.push(next)}}}
+  const candidates=paths.map((p,i)=>({p,i})).filter(({p})=>p.length>=min&&p.length<=max&&p.filter((d,j)=>j&&d!==p[j-1]).length>=2);
+  if(candidates.length){const {p:solution,i:goal}=candidates[Math.floor(r()*candidates.length)];return {size,start,goal,walls,solution,maxCommands:solution.length+6,word:['egg','vejce']};}
+ }
+ throw new Error('Unable to generate a suitable maze');
+}
+function checkMazeRoute(t,route){let cell=t.start;for(let i=0;i<route.length;i++){const dir=route[i];if(!DIRECTIONS[dir]||t.walls[cell][dir])return {ok:false,cell,blocked:i};cell=mazeNeighbour(cell,dir,t.size);}return {ok:route.length>0&&cell===t.goal,cell,blocked:-1};}
