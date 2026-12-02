@@ -39,7 +39,7 @@ const ENGLISH_WORDS=[...WORDS.map(w=>({en:w[2],cs:w[0].toLocaleLowerCase('cs'),i
  ...['brush','pick','rope','compass'].map(k=>({en:TOOLS[k].english,cs:TOOLS[k].name,icon:TOOLS[k].icon})),
  {en:'shell',cs:'mušle',icon:'🐚'},{en:'bird',cs:'pták',icon:'🐦'},{en:'rock',cs:'kámen',icon:'🪨'}];
 function englishDescription(v){
- const colors=v.noun==='egg'?['zelené','modré','žluté','červené']:v.count===1?['zelená','modrá','žlutá','červená']:['zelené','modré','žluté','červené'];
+ const colors=v.noun==='egg'?(v.count===1?['zelené','modré','žluté','červené']:['zelená','modrá','žlutá','červená']):v.count===1?['zelená','modrá','žlutá','červená']:['zelené','modré','žluté','červené'];
  return (v.count>1?v.count+' ':'')+colors[v.color]+' '+(v.noun==='egg'?'vejce':v.count===1?'ryba':'ryby');
 }
 function englishPhrase(v){return (v.count>1?['','','two','three'][v.count]+' ':'')+PAL[v.color].en+' '+(v.noun==='egg'&&v.count>1?'eggs':v.noun);}

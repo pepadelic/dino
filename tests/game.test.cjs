@@ -27,6 +27,8 @@ assert.notEqual(g.run('storyArt("fossil-buried")'),g.run('storyArt("fossil-rock"
 // English listening has one reachable challenge per site, pictures rather than answer text,
 // and distractors that each differ in a property actually spoken by the prompt.
 for(let loc=0;loc<14;loc++)assert.equal(g.run(`LOCATIONS[${loc}].types.filter(t=>t==='english').length`),1);
+assert.equal(g.run("englishDescription({noun:'egg',color:1,count:2})"),'2 modrá vejce');
+assert.equal(g.run("englishDescription({noun:'fish',color:1,count:3})"),'3 modré ryby');
 let englishCount=0;
 for(let level=0;level<3;level++)for(let loc=0;loc<14;loc++)for(let seed=0;seed<50;seed++){
  const t=JSON.parse(g.run(`JSON.stringify(makeTask(${loc},LOCATIONS[${loc}].types.indexOf('english'),${level},${seed}))`));
