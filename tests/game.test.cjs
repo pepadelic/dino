@@ -18,13 +18,37 @@ console.log(`PASS: ${count} generated task variants; full 84-task expedition; to
 const clipKeys=new Set(manifest.map(e=>e.key));
 let spoken=0;
 for(let level=0;level<3;level++)for(let loc=0;loc<14;loc++)for(let step=0;step<6;step++)for(let seed=0;seed<50;seed++){
- const lines=JSON.parse(g.run(`(()=>{const t=makeTask(${loc},${step},${level},${seed});return JSON.stringify([...taskNarration(t,true).map(x=>audioKey(x)),audioKey(t.hint),audioKey(t.fact),audioKey(t.word[0],'en-GB'),...(t.type==='nature'?t.options.map(o=>audioKey(o.label)):[]),...(t.type==='letters'?[audioKey(t.text)]:[])]);})()`));
+ const lines=JSON.parse(g.run(`(()=>{const t=makeTask(${loc},${step},${level},${seed});return JSON.stringify([...taskNarration(t,true).map(x=>typeof x==='string'?audioKey(x):audioKey(x.text,x.lang)),audioKey(t.hint),audioKey(t.fact),audioKey(t.word[0],'en-GB'),...(t.type==='nature'?t.options.map(o=>audioKey(o.label)):[]),...(t.type==='letters'?[audioKey(t.text)]:[])]);})()`));
  for(const key of lines){assert.ok(clipKeys.has(key),`Missing recording ${key}`);spoken++;}
 }
 const markup=g.run('illustrateMarkup(\'<button aria-label="🥚"><span>🥚</span></button>\')');
 assert.ok(markup.includes('aria-label="🥚"'),'attributes stay intact');assert.ok(markup.includes('<svg'),'objects become vector illustrations');
 assert.notEqual(g.run('storyArt("fossil-buried")'),g.run('storyArt("fossil-rock")'),'chronological stages remain visually distinct');
+// English listening has one reachable challenge per site, pictures rather than answer text,
+// and distractors that each differ in a property actually spoken by the prompt.
+for(let loc=0;loc<14;loc++)assert.equal(g.run(`LOCATIONS[${loc}].types.filter(t=>t==='english').length`),1);
+let englishCount=0;
+for(let level=0;level<3;level++)for(let loc=0;loc<14;loc++)for(let seed=0;seed<50;seed++){
+ const t=JSON.parse(g.run(`JSON.stringify(makeTask(${loc},LOCATIONS[${loc}].types.indexOf('english'),${level},${seed}))`));
+ const correct=t.options.find(o=>o.correct);assert.equal(correct.label,t.word[1]);
+ if(correct.visual){const phrase=g.run(`englishPhrase(${JSON.stringify(correct.visual)})`);assert.equal(phrase,t.word[0]);for(const o of t.options.filter(o=>!o.correct))assert.notEqual(g.run(`englishPhrase(${JSON.stringify(o.visual)})`),phrase);}
+ const lines=JSON.parse(g.run(`JSON.stringify(taskNarration(${JSON.stringify(t)}))`));assert.equal(lines[1].lang,'en-GB');assert.equal(lines[1].text,t.word[0]);
+ englishCount++;
+}
+console.log(`PASS: ${englishCount} English listening tasks; target/translation match and distinct noun, colour, count distractors.`);
 async function audioTests(){
+ const bilingual=setup();
+ const mixed=bilingual.run("playNarration([SPOKEN_TASKS.english,{text:'red egg',lang:'en-GB'}])");
+ assert.equal(bilingual.run('narratorAudio.src'),manifest.find(c=>c.key==='cs-CZ|Poslechni si anglicky a najdi obrázek!').file);
+ bilingual.run('narratorAudio.onended()');await Promise.resolve();
+ assert.equal(bilingual.run('narratorAudio.src'),manifest.find(c=>c.key==='en-GB|red egg').file);
+ bilingual.run('narratorAudio.onended()');assert.equal(await mixed,true);
+ const ep=setup();ep.run('state.started=true;state.sound=false;state.done[0]=2;start(0)');
+ assert.equal(ep.run('task.type'),'english');assert.ok(ep.nodes.get('#app').innerHTML.includes('listen-word'));
+ assert.ok(!ep.nodes.get('#app').innerHTML.includes('<small>'),'English options are picture-only');
+ const beforeHelp=ep.run('total()');ep.click('hint');assert.ok(ep.nodes.get('#app').innerHTML.includes('english-help'));assert.equal(ep.run('total()'),beforeHelp);
+ ep.click('hint');assert.ok(!ep.nodes.get('#app').innerHTML.includes('english-help'));
+ ep.click('answer',ep.run('task.options.findIndex(o=>o.correct)'));assert.equal(ep.run('view'),'reward');assert.equal(ep.run('total()'),beforeHelp+1);
  const p=setup();
  const queue=p.run('playNarration([NARRATION.ready,NARRATION.success])');
  assert.equal(p.run('narratorAudio.calls'),1);

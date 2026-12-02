@@ -68,5 +68,43 @@ function iconArt(symbol,extra=''){if(symbol==='🦕'||symbol==='🦖')return `<s
 const ILLUSTRATION_PATTERN=new RegExp(Object.keys(ILLUSTRATIONS).concat(['🦕','🦖']).sort((a,b)=>b.length-a.length).join('|'),'gu');
 function illustrateMarkup(html){return html.split(/(<[^>]*>)/g).map(part=>part.startsWith('<')?part:part.replace(ILLUSTRATION_PATTERN,symbol=>iconArt(symbol))).join('');}
 
-function fossilScene(stage){const bone='<path d="M29 54Q20 43 17 54Q15 62 29 63L77 74Q85 87 92 77Q98 66 85 65L35 55Q37 44 29 54Z" fill="#efddb0" stroke="#685e45" stroke-width="2.5"/>';return `<svg class="story-scene" viewBox="0 0 120 120" aria-hidden="true"><rect x="3" y="3" width="114" height="114" rx="17" fill="#e2eee0"/><path d="M3 85Q55 69 117 82V101Q117 117 101 117H19Q3 117 3 101Z" fill="#cdb58a"/>${stage==='fossil-rock'?'<path d="M13 97L23 37L79 24L109 61L100 103Z" fill="#aaad96" stroke="#486354" stroke-width="3"/>':''}${bone}${stage==='fossil-buried'?'<path d="M6 58Q48 48 114 64V105H6Z" fill="#d9bd89" opacity=".78"/><path d="M17 78H100M28 94H87" stroke="#b89c6c" stroke-width="4"/>':''}${stage==='fossil-found'?'<g transform="translate(66 -3) rotate(28 25 35)"><path d="M24 16v39" stroke="#d89c5a" stroke-width="11"/><path d="M14 52h20l5 24H9Z" fill="#f0cf8e" stroke="#635f45" stroke-width="2.5"/></g>':''}</svg>`;}
-function crackedEgg(){return `<svg class="story-scene" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 13C39 13 23 53 23 77C23 101 41 111 60 111S97 101 97 77C97 53 81 13 60 13Z" fill="#efd7a5" stroke="#365449" stroke-width="3.5"/><path d="M60 15l-12 21 15 13-12 17 17 15-7 29" fill="none" stroke="#765d3d" stroke-width="5"/><circle cx="36" cy="78" r="6" fill="#b78a55"/><circle cx="79" cy="59" r="5" fill="#b78a55"/></svg>`;}
+/* Each story uses the same viewpoint and a visibly changing environment. */
+function sceneFrame(content){return `<svg class="story-scene" viewBox="0 0 240 180" aria-hidden="true" focusable="false"><rect x="3" y="3" width="234" height="174" rx="20" fill="#dcf3f9"/><path d="M3 128H237V157Q237 177 217 177H23Q3 177 3 157Z" fill="#d7b582"/><path d="M4 128H236" fill="none" stroke="#719b68" stroke-width="5"/>${content}</svg>`;}
+const STORY_BONE=`<path d="M14 12C3-3-9 14 2 24L78 24C91 38 105 23 94 15C106 2 91-9 79 5L15 5Q20-7 9-8Q0-8 3 2Z" stroke-width="3" stroke-linejoin="round"/>`;
+function sceneBone(x,y,scale=1,fossil=false){return `<g transform="translate(${x} ${y}) scale(${scale})" fill="${fossil?'#77684f':'#fff1ce'}" stroke="${fossil?'#514f43':'#796346'}">${STORY_BONE}</g>`;}
+function sceneIcon(icon,x,y,size){return `<svg x="${x}" y="${y}" width="${size}" height="${size}" style="width:${size}px;height:${size}px;max-width:none" viewBox="0 0 120 120"><g stroke="#365449" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${ILLUSTRATIONS[icon]||''}</g></svg>`;}
+function sceneDino(x,y,width,height){return creature(0).replace('<svg ',`<svg x="${x}" y="${y}" width="${width}" height="${height}" style="width:${width}px;height:${height}px;max-width:none" `);}
+function fossilScene(stage){
+ const sunshine='<circle cx="205" cy="30" r="16" fill="#ffc94d"/>';
+ if(stage==='fossil-remains')return sceneFrame(sunshine+sceneIcon('🌿',12,61,65)+sceneBone(75,114,1.25)+'<path d="M59 136l-10 5M186 140l13-2" stroke="#aa8755" stroke-width="4"/>');
+ if(stage==='fossil-buried')return sceneFrame('<path d="M3 75Q63 50 120 75T237 75V157Q237 177 217 177H23Q3 177 3 157Z" fill="#e5c38e"/><path d="M5 99Q62 79 120 98T235 99M5 151H235" fill="none" stroke="#bf9865" stroke-width="5"/>'+sceneBone(75,122,1.25)+'<g fill="#cb9854"><circle cx="63" cy="24" r="5"/><circle cx="103" cy="41" r="5"/><circle cx="151" cy="19" r="5"/><circle cx="187" cy="46" r="4"/><circle cx="79" cy="51" r="3"/></g><g stroke="#b08b59" stroke-width="3"><path d="M63 6v9M103 20v10M151 3v8M187 24v10"/></g>');
+ if(stage==='fossil-rock')return sceneFrame('<path d="M3 45L64 35L125 47L181 33L237 43V157Q237 177 217 177H23Q3 177 3 157Z" fill="#9eaa9e"/><path d="M4 72L68 63L131 76L185 64L236 70M4 102L63 96L126 107L182 95L236 104M5 151L67 147L131 155L189 148L235 152" fill="none" stroke="#758777" stroke-width="7"/>'+sceneBone(75,122,1.25,true)+'<path d="M31 51l11 16-7 22M204 76l-9 17 9 24M42 119l-11 18 12 19" fill="none" stroke="#677a6e" stroke-width="3"/>');
+ return sceneFrame(sunshine+'<path d="M3 32L48 23L91 37L101 69L134 88L137 145L3 151Z" fill="#9eaa9e"/><path d="M4 62H94M4 94H123M4 148H136" stroke="#758777" stroke-width="7"/>'+sceneBone(36,107,1,true)+'<path d="M134 150l18-12 16 13Z" fill="#a7a58d"/>'+sceneIcon('👩‍🔬',149,61,82)+sceneIcon('🖌️',97,81,61)+'<path d="M114 128l-8 9M124 131l-3 10" stroke="#d7b582" stroke-width="4"/>');
+}
+function hatchScene(stage){
+ const nest='<ellipse cx="111" cy="142" rx="69" ry="19" fill="#af8450"/><path d="M48 143l31 11M66 130l26 15M103 148l26 8M147 133l21 10" stroke="#e0b86d" stroke-width="5"/>';
+ if(stage==='egg-stage')return sceneFrame(nest+sceneIcon('🥚',72,49,99));
+ if(stage==='crack-stage')return sceneFrame(nest+'<path d="M81 67Q85 18 122 22Q156 30 161 70L144 62L131 75L112 63L96 77Z" fill="#efd7a5" stroke="#796346" stroke-width="3"/>'+sceneDino(85,62,94,63)+'<path d="M74 98L90 110L105 95L123 110L143 94L162 103Q164 142 119 146Q77 145 74 98Z" fill="#efd7a5" stroke="#796346" stroke-width="3"/><path d="M63 66l-12-8M177 78l15-6" stroke="#e5aa37" stroke-width="5"/>');
+ if(stage==='baby-stage')return sceneFrame('<path d="M23 127l13-15 11 14 13-12 13 17Q48 154 23 127Z" fill="#efd7a5" stroke="#796346" stroke-width="3"/>'+sceneDino(77,75,132,75)+sceneIcon('🌱',189,85,45));
+ return sceneFrame(sceneIcon('🌱',189,85,45)+sceneDino(17,13,212,139)+'<path d="M46 152l8-5M77 154l8-5" stroke="#9f845e" stroke-width="4"/>');
+}
+function plantScene(stage){
+ const roots='<path d="M118 129v28m0-11-12 10m12-18 13 10" fill="none" stroke="#91734e" stroke-width="4" stroke-linecap="round"/>';
+ if(stage==='plant-seed')return sceneFrame('<ellipse cx="118" cy="144" rx="14" ry="10" transform="rotate(-20 118 144)" fill="#93643f" stroke="#684b36" stroke-width="3"/><path d="M112 140l12 4" stroke="#eac497" stroke-width="3"/>');
+ if(stage==='plant-sprout')return sceneFrame(roots+sceneIcon('🌱',84,70,68));
+ if(stage==='plant-young')return sceneFrame(roots+'<path d="M119 132V64" stroke="#8a693f" stroke-width="7"/><path d="M118 102Q78 105 76 76Q108 72 118 102M121 83Q155 87 163 54Q130 52 121 83M117 70Q88 69 91 43Q118 44 117 70" fill="#7ebc70" stroke="#477c46" stroke-width="3"/>');
+ return sceneFrame(roots+sceneIcon('🌳',48,1,144)+'<circle cx="32" cy="31" r="13" fill="#ffcd59"/>');
+}
+function expeditionScene(stage){
+ if(stage==='trip-plan')return sceneFrame('<path d="M20 120H218V137H20Z" fill="#b98c56"/><path d="M36 137v31M202 137v31" stroke="#82613d" stroke-width="10"/>'+sceneIcon('🗺️',19,43,99)+sceneIcon('🎒',146,38,92)+sceneIcon('🧭',103,81,47));
+ if(stage==='trip-dig')return sceneFrame('<path d="M5 118L21 78L68 48L122 67L150 125Z" fill="#a9b5a6" stroke="#617e6a" stroke-width="4"/>'+sceneBone(56,99,.65,true)+sceneIcon('⛏️',137,27,94)+'<path d="M115 68l11-16M130 80l19-5" stroke="#f0bc46" stroke-width="5"/><path d="M157 146l11-15 18 16Z M37 150l9-12 14 13Z" fill="#a9b5a6"/>');
+ if(stage==='trip-clean')return sceneFrame('<rect x="22" y="58" width="196" height="97" rx="18" fill="#fcf0ca" stroke="#c6ac74" stroke-width="4"/>'+sceneBone(43,106,1.15)+sceneIcon('🖌️',129,26,84)+'<g fill="#bd925b"><circle cx="45" cy="84" r="4"/><circle cx="189" cy="126" r="4"/><circle cx="71" cy="145" r="3"/><circle cx="189" cy="88" r="3"/></g>');
+ return sceneFrame('<path d="M3 3H237V128H3Z" fill="#eadcf4"/><path d="M29 18H211V32H29Z" fill="#b699c3"/><rect x="40" y="44" width="160" height="89" rx="7" fill="#c7edf1" stroke="#678f9f" stroke-width="4"/>'+sceneBone(64,83,1.1)+'<path d="M52 56l23-1M52 67l14-1" stroke="#fff" stroke-width="5"/><path d="M32 135H208V149H32Z M55 149H185V175H55Z" fill="#b99d75"/><rect x="96" y="151" width="48" height="14" rx="3" fill="#fff3d4"/>');
+}
+function storyScene(stage){if(stage.startsWith('fossil-'))return fossilScene(stage);if(stage.endsWith('-stage'))return hatchScene(stage);if(stage.startsWith('plant-'))return plantScene(stage);if(stage.startsWith('trip-'))return expeditionScene(stage);return iconArt(stage);}
+function crackedEgg(){return hatchScene('crack-stage');}
+function englishArt(v){
+ const icon=v.noun==='egg'?'🥚':'🐟';
+ const art=iconArt(icon).replaceAll(v.noun==='egg'?'#efd7a5':'#71afc1',PAL[v.color].hex);
+ return `<span class="english-objects count-${v.count}" aria-hidden="true">${Array.from({length:v.count},()=>art).join('')}</span>`;
+}

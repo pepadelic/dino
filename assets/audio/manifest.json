@@ -204,6 +204,30 @@
     "sha256": "cea0be434a7a512fd2c183e7a64631dac789aaf222099012a586b8c2f9db14ea"
   },
   {
+    "key": "cs-CZ|Tenhle obrázek patří ke slovu. Poslechni si ho a zkus ho najít.",
+    "text": "Tenhle obrázek patří ke slovu. Poslechni si ho a zkus ho najít.",
+    "lang": "cs-CZ",
+    "voice": "cs-CZ-VlastaNeural",
+    "rate": "-3%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/b861731f1b6ee317.mp3",
+    "duration": 6.384,
+    "bytes": 51693,
+    "sha256": "e5038e3448ad7fb6dfb98b2183e18d759370515afe95cda98473093a6b3b9769"
+  },
+  {
+    "key": "cs-CZ|Poslechni si anglicky a najdi obrázek!",
+    "text": "Poslechni si anglicky a najdi obrázek!",
+    "lang": "cs-CZ",
+    "voice": "cs-CZ-VlastaNeural",
+    "rate": "-3%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/6313b15c81fe6fa4.mp3",
+    "duration": 3.816,
+    "bytes": 31149,
+    "sha256": "dd7fa98d9f219ea47a304b531a10fcea050eb0164937ca686f913ed10a78ad73"
+  },
+  {
     "key": "cs-CZ|Co patří místo otazníku? Ťukni na obrázek!",
     "text": "Co patří místo otazníku? Ťukni na obrázek!",
     "lang": "cs-CZ",
@@ -358,6 +382,18 @@
     "duration": 3.384,
     "bytes": 27693,
     "sha256": "db863bd8b7c71fe21f7791ebdcc9b554c7b52888a5e1bba5671931c8a380437c"
+  },
+  {
+    "key": "cs-CZ|Poslechni si slovo a najdi stejný obrázek.",
+    "text": "Poslechni si slovo a najdi stejný obrázek.",
+    "lang": "cs-CZ",
+    "voice": "cs-CZ-VlastaNeural",
+    "rate": "-3%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/97c253d0aaf38d4a.mp3",
+    "duration": 4.032,
+    "bytes": 32877,
+    "sha256": "59d8f8cc5a6ee497fead131e398a00286074a4134fd1e13d210137352b1f75e0"
   },
   {
     "key": "cs-CZ|Zkus jednu značku po druhé: barvu, tvar a velikost.",
@@ -1908,6 +1944,438 @@
     "sha256": "04ec06ecbad3a6be1223e6975007452efcfa426e7a2c7981a9bc0cdd333fe756"
   },
   {
+    "key": "en-GB|egg",
+    "text": "egg",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/740cfbbd5e63c906.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "2bde9d91ae40a0e5fafcfbd4cf5525af288e1edf0b65e3db98658771d0c79d61"
+  },
+  {
+    "key": "en-GB|bone",
+    "text": "bone",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/594df18bee44529c.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "9d8552d930a7b50c5fc0e6cc90f6373b03e47a58a76252e9fde94515a5cfa882"
+  },
+  {
+    "key": "en-GB|leaf",
+    "text": "leaf",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/6a03344c17186205.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "f94e4aba91d490c5ba160724f1ac92a7f0fcfa57d17db149e95102c0f40c244f"
+  },
+  {
+    "key": "en-GB|fish",
+    "text": "fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/60cb1e36acf075f4.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "db48a7aea4e402555ac13280db4643fa01399fadb1a6f61917a0ee8b7e7f0a44"
+  },
+  {
+    "key": "en-GB|map",
+    "text": "map",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/05f13f90c2bf59cd.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "9609c336741924ff8394a4dba110de6eda6091f26353908e159a9eb30fe5e1f7"
+  },
+  {
+    "key": "en-GB|lava",
+    "text": "lava",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/91ae8904504184c6.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "2d8fa5bd88b9ea0996f11defdd51f504496d3c146b8cc9b082c19006887ebb0a"
+  },
+  {
+    "key": "en-GB|feather",
+    "text": "feather",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/b12273bc027e31ff.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "45e8d1fb1996e3f31c3132d712dfa6b697333d99d927296f8c6ae6928599371d"
+  },
+  {
+    "key": "en-GB|horn",
+    "text": "horn",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/8c69e1b1819397bf.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "61737abd52b979ac18232de452ec531146ccaa4a4063ba11b194d71b4bb19c5a"
+  },
+  {
+    "key": "en-GB|tree",
+    "text": "tree",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/42dd49c21cc9b739.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "86dbd6b3e23eb61de7e21b8bfc9fe94d3c65752b3bc270b55f9d85fdcd6f3f14"
+  },
+  {
+    "key": "en-GB|shell",
+    "text": "shell",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/aaffa265d3849bdb.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "3390bcc713541ed0cafb50caf6e40c2c2f6fd4603977bb30abc3e264b05e2f46"
+  },
+  {
+    "key": "en-GB|bird",
+    "text": "bird",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/1339d6d8406ffdc2.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "c6f2e538df0c88c9fae4fda682bf8260487d99543d4331949db8d16b4f47f0ab"
+  },
+  {
+    "key": "en-GB|rock",
+    "text": "rock",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/b0d3e90d528cd020.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "fe2a05d5676cd6338af87a1817e598d98cf152a40457df22b11935dd1680cc43"
+  },
+  {
+    "key": "en-GB|green egg",
+    "text": "green egg",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/20feaca643be2899.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "95aef88d621428bfe819c27a260e54d7e190c76fff20915a315e50df676d0170"
+  },
+  {
+    "key": "en-GB|two green eggs",
+    "text": "two green eggs",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/7a313cc11bb75dba.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "3b5508296cb728fb2698cde58149ba41bd452664de20de006e1d88d55b3ce805"
+  },
+  {
+    "key": "en-GB|three green eggs",
+    "text": "three green eggs",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/97a3373669d4e7f2.mp3",
+    "duration": 1.944,
+    "bytes": 16173,
+    "sha256": "92ffefd6e324cb13abde24685c67cee4dc9a8ff8d8164d3f5cadd0d11210a3af"
+  },
+  {
+    "key": "en-GB|blue egg",
+    "text": "blue egg",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/1ae51831e14e9552.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "0462fe106481484dcc63448c6e25abf7536a425f742a6d6a1c07330453941f2c"
+  },
+  {
+    "key": "en-GB|two blue eggs",
+    "text": "two blue eggs",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/8ca813288ea6ee40.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "772d44c6dad0832c588319300e4213dd19203439539fe842321dd281935357ae"
+  },
+  {
+    "key": "en-GB|three blue eggs",
+    "text": "three blue eggs",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/83141faee7e842c7.mp3",
+    "duration": 1.944,
+    "bytes": 16173,
+    "sha256": "d0fb858002f41da4b9ce739d3c219d37ee92aae407567763f6d5ea31fea542dd"
+  },
+  {
+    "key": "en-GB|yellow egg",
+    "text": "yellow egg",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/e2aef9acf83f7fe1.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "d9dc01ede1e699c20aa9319641df517a1fb614c629f7580a45d84990ed94bcd8"
+  },
+  {
+    "key": "en-GB|two yellow eggs",
+    "text": "two yellow eggs",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/e683e5a6cb723415.mp3",
+    "duration": 2.016,
+    "bytes": 16749,
+    "sha256": "1b64a20c080ae0b588564ddbb0045aaecfa0b32f25d271608df346573fb5b29c"
+  },
+  {
+    "key": "en-GB|three yellow eggs",
+    "text": "three yellow eggs",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/0f776db22e700172.mp3",
+    "duration": 2.04,
+    "bytes": 16941,
+    "sha256": "04dd40aaaa3a9149719d53ce6d8f755f8e61a1e2f2fd23f159c03efc260d3905"
+  },
+  {
+    "key": "en-GB|red egg",
+    "text": "red egg",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/25ec9cae742715fd.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "13f8f4a38f3d3952be0a77e1abe121defa2493b74b95d1470f7bd29d42a01c9b"
+  },
+  {
+    "key": "en-GB|two red eggs",
+    "text": "two red eggs",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/4ae4b1126ff5b4dc.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "d0774b2a37e75305093849d1bde73774bd18d1f92b1993e7f004f38d59c6da8b"
+  },
+  {
+    "key": "en-GB|three red eggs",
+    "text": "three red eggs",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/da621f92df8d6e5f.mp3",
+    "duration": 1.896,
+    "bytes": 15789,
+    "sha256": "a0af42dd26c24e15fa8827f78c15f664cd3d41063f260bd140917707f2e5bcaa"
+  },
+  {
+    "key": "en-GB|green fish",
+    "text": "green fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/e41c8c96dcf4c320.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "2992c70ae34b0e72d7bcfb5991d7e3f5e1f3661bf5c05efe6a18206efbe15b25"
+  },
+  {
+    "key": "en-GB|two green fish",
+    "text": "two green fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/8266de22d4914c7a.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "b5db49415d9662dfde663f45da3346db910ae7ccbf94cd9b9eb91cdace836d9c"
+  },
+  {
+    "key": "en-GB|three green fish",
+    "text": "three green fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/de44bed899b83a1e.mp3",
+    "duration": 1.968,
+    "bytes": 16365,
+    "sha256": "613e21a86615aa308488a61c397267da66135d3077968ef04f065cf159575e35"
+  },
+  {
+    "key": "en-GB|blue fish",
+    "text": "blue fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/8209b346c14de2bb.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "05d1c2b2a8f0f41deaf8b7eb6caa29d0d630f446c9f730d2094925f2cbe2c245"
+  },
+  {
+    "key": "en-GB|two blue fish",
+    "text": "two blue fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/6655028018c709ed.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "6d088dd0ae5b107e01b28e932bb889724b1e53348fe227e2120c6940ca38d066"
+  },
+  {
+    "key": "en-GB|three blue fish",
+    "text": "three blue fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/90aa272e89447456.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "f722ca84c474b62d7fec1cd29342aa77904ed242451e6b83c7f5a2f6c6499036"
+  },
+  {
+    "key": "en-GB|yellow fish",
+    "text": "yellow fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/2b651e289e3704c0.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "aff0225e08f83273a79ecef469f6850dfe644eba35a1c253f16488efc6abc72a"
+  },
+  {
+    "key": "en-GB|two yellow fish",
+    "text": "two yellow fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/4e44f651ecbecc78.mp3",
+    "duration": 1.944,
+    "bytes": 16173,
+    "sha256": "8f08bc9a408c7d8b7fed5ce93dc7d5f15af248294697999b3da6ac7ff6507a95"
+  },
+  {
+    "key": "en-GB|three yellow fish",
+    "text": "three yellow fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/9706e499957867cc.mp3",
+    "duration": 1.968,
+    "bytes": 16365,
+    "sha256": "bf1b8a7897572c0e1ed5cf627e8693000c2e8e3b4bfd4cc59b2f052d6a4bf310"
+  },
+  {
+    "key": "en-GB|red fish",
+    "text": "red fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/44a3c5c219a9fa87.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "b8326beb99aba1e8576d58cf3d363c7a1cbe244869b262faf3a49cccb1b46282"
+  },
+  {
+    "key": "en-GB|two red fish",
+    "text": "two red fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/038672c9fc837adf.mp3",
+    "duration": 1.872,
+    "bytes": 15597,
+    "sha256": "bb0b063e42bb3233e98f7381c884b565a5717ddf2b171e5be2f98f29dd27e40c"
+  },
+  {
+    "key": "en-GB|three red fish",
+    "text": "three red fish",
+    "lang": "en-GB",
+    "voice": "en-GB-SoniaNeural",
+    "rate": "-12%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/dc9b21ce50d74f81.mp3",
+    "duration": 1.896,
+    "bytes": 15789,
+    "sha256": "79cdb44d2a058fe442a7953602cbc4e26d09d390021ab1a7e777ffbf0ff8c933"
+  },
+  {
     "key": "cs-CZ|VEJCE",
     "text": "vejce",
     "lang": "cs-CZ",
@@ -1930,18 +2398,6 @@
     "duration": 5.112,
     "bytes": 41517,
     "sha256": "510940ca0d37b0526c5d02d0fafc9f38222b242ea2ed78bd73e522887beea680"
-  },
-  {
-    "key": "en-GB|egg",
-    "text": "egg",
-    "lang": "en-GB",
-    "voice": "en-GB-SoniaNeural",
-    "rate": "-12%",
-    "pitch": "+0Hz",
-    "file": "assets/audio/740cfbbd5e63c906.mp3",
-    "duration": 1.872,
-    "bytes": 15597,
-    "sha256": "2bde9d91ae40a0e5fafcfbd4cf5525af288e1edf0b65e3db98658771d0c79d61"
   },
   {
     "key": "cs-CZ|KOST",
@@ -1968,18 +2424,6 @@
     "sha256": "7385aa996e8b31d9b3615cdc3fccc3ea872ad4130228eae26c14f109ba83249d"
   },
   {
-    "key": "en-GB|bone",
-    "text": "bone",
-    "lang": "en-GB",
-    "voice": "en-GB-SoniaNeural",
-    "rate": "-12%",
-    "pitch": "+0Hz",
-    "file": "assets/audio/594df18bee44529c.mp3",
-    "duration": 1.872,
-    "bytes": 15597,
-    "sha256": "9d8552d930a7b50c5fc0e6cc90f6373b03e47a58a76252e9fde94515a5cfa882"
-  },
-  {
     "key": "cs-CZ|LIST",
     "text": "list",
     "lang": "cs-CZ",
@@ -2002,18 +2446,6 @@
     "duration": 5.136,
     "bytes": 41709,
     "sha256": "9facaafa1e0a1c91bbe0484de5bde1645c31a0f3296efff60923ad2c5d8d347e"
-  },
-  {
-    "key": "en-GB|leaf",
-    "text": "leaf",
-    "lang": "en-GB",
-    "voice": "en-GB-SoniaNeural",
-    "rate": "-12%",
-    "pitch": "+0Hz",
-    "file": "assets/audio/6a03344c17186205.mp3",
-    "duration": 1.872,
-    "bytes": 15597,
-    "sha256": "f94e4aba91d490c5ba160724f1ac92a7f0fcfa57d17db149e95102c0f40c244f"
   },
   {
     "key": "cs-CZ|RYBA",
@@ -2040,18 +2472,6 @@
     "sha256": "2d80772cd2b37a28209da35a3f36809384573cf2ae58dec7b26eadc2811f0c77"
   },
   {
-    "key": "en-GB|fish",
-    "text": "fish",
-    "lang": "en-GB",
-    "voice": "en-GB-SoniaNeural",
-    "rate": "-12%",
-    "pitch": "+0Hz",
-    "file": "assets/audio/60cb1e36acf075f4.mp3",
-    "duration": 1.872,
-    "bytes": 15597,
-    "sha256": "db48a7aea4e402555ac13280db4643fa01399fadb1a6f61917a0ee8b7e7f0a44"
-  },
-  {
     "key": "cs-CZ|MAPA",
     "text": "mapa",
     "lang": "cs-CZ",
@@ -2074,18 +2494,6 @@
     "duration": 5.088,
     "bytes": 41325,
     "sha256": "3280752557ebf915a62c0722823587b078f5a83abf277ef0184d1db363417b13"
-  },
-  {
-    "key": "en-GB|map",
-    "text": "map",
-    "lang": "en-GB",
-    "voice": "en-GB-SoniaNeural",
-    "rate": "-12%",
-    "pitch": "+0Hz",
-    "file": "assets/audio/05f13f90c2bf59cd.mp3",
-    "duration": 1.872,
-    "bytes": 15597,
-    "sha256": "9609c336741924ff8394a4dba110de6eda6091f26353908e159a9eb30fe5e1f7"
   },
   {
     "key": "cs-CZ|LUPA",
@@ -2136,18 +2544,6 @@
     "sha256": "72a1db2a17be46260ef60d35f307839c7a0ce6376c5944e35fd142d6176116a9"
   },
   {
-    "key": "en-GB|lava",
-    "text": "lava",
-    "lang": "en-GB",
-    "voice": "en-GB-SoniaNeural",
-    "rate": "-12%",
-    "pitch": "+0Hz",
-    "file": "assets/audio/91ae8904504184c6.mp3",
-    "duration": 1.872,
-    "bytes": 15597,
-    "sha256": "2d8fa5bd88b9ea0996f11defdd51f504496d3c146b8cc9b082c19006887ebb0a"
-  },
-  {
     "key": "cs-CZ|PERO",
     "text": "pero",
     "lang": "cs-CZ",
@@ -2170,18 +2566,6 @@
     "duration": 5.016,
     "bytes": 40749,
     "sha256": "6972ebe2b40f776f96a8364b83bae19f37cb7ccbb10e5c09b2ea3a988c9354aa"
-  },
-  {
-    "key": "en-GB|feather",
-    "text": "feather",
-    "lang": "en-GB",
-    "voice": "en-GB-SoniaNeural",
-    "rate": "-12%",
-    "pitch": "+0Hz",
-    "file": "assets/audio/b12273bc027e31ff.mp3",
-    "duration": 1.872,
-    "bytes": 15597,
-    "sha256": "45e8d1fb1996e3f31c3132d712dfa6b697333d99d927296f8c6ae6928599371d"
   },
   {
     "key": "cs-CZ|ROH",
@@ -2208,18 +2592,6 @@
     "sha256": "78a2871ea162cb0c5cd2c3039b156c97878d07bf0c054221fa6c072e600f8b76"
   },
   {
-    "key": "en-GB|horn",
-    "text": "horn",
-    "lang": "en-GB",
-    "voice": "en-GB-SoniaNeural",
-    "rate": "-12%",
-    "pitch": "+0Hz",
-    "file": "assets/audio/8c69e1b1819397bf.mp3",
-    "duration": 1.872,
-    "bytes": 15597,
-    "sha256": "61737abd52b979ac18232de452ec531146ccaa4a4063ba11b194d71b4bb19c5a"
-  },
-  {
     "key": "cs-CZ|STROM",
     "text": "strom",
     "lang": "cs-CZ",
@@ -2242,18 +2614,6 @@
     "duration": 5.112,
     "bytes": 41517,
     "sha256": "6f0d1c77f5a440488c24d06408e84bb571a186c8e763850bda4aae4358f2c989"
-  },
-  {
-    "key": "en-GB|tree",
-    "text": "tree",
-    "lang": "en-GB",
-    "voice": "en-GB-SoniaNeural",
-    "rate": "-12%",
-    "pitch": "+0Hz",
-    "file": "assets/audio/42dd49c21cc9b739.mp3",
-    "duration": 1.872,
-    "bytes": 15597,
-    "sha256": "86dbd6b3e23eb61de7e21b8bfc9fe94d3c65752b3bc270b55f9d85fdcd6f3f14"
   },
   {
     "key": "cs-CZ|Barva: zelená.",
@@ -2554,18 +2914,6 @@
     "duration": 1.872,
     "bytes": 15597,
     "sha256": "de3a5d88475397f883cf01f160f8e5e747e647e185296f8c1efdbc4696476522"
-  },
-  {
-    "key": "en-GB|bird",
-    "text": "bird",
-    "lang": "en-GB",
-    "voice": "en-GB-SoniaNeural",
-    "rate": "-12%",
-    "pitch": "+0Hz",
-    "file": "assets/audio/1339d6d8406ffdc2.mp3",
-    "duration": 1.872,
-    "bytes": 15597,
-    "sha256": "c6f2e538df0c88c9fae4fda682bf8260487d99543d4331949db8d16b4f47f0ab"
   },
   {
     "key": "en-GB|fin",

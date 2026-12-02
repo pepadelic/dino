@@ -2,14 +2,14 @@
 
 Česká příběhová vzdělávací hra pro zvídavé děti. Vychází z Dinostopy 3 a zachovává původní kresby devíti dinosaurů a geografické obrysy.
 
-- 14 lokalit, 84 zastavení a 13 typů úkolů s generovanými variantami.
+- 14 lokalit, 84 zastavení a 14 typů úkolů s generovanými variantami.
 - Výchozí obtížnost Badatel (6+), dále První stopy (4–5) a Velká výzva (7+).
 - Řady, počítání s vejci, písmena, rozdíly, dějové řazení, třídění podle vlastností, matice, paměť, stíny, nářadí a příroda.
 - Osm nástrojů odemyká návazné výpravy. Za každé tři nové úkoly se líhne dinosauří kamarád.
-- Anglické slovíčko je součástí běžných úkolů, s hlasovým přehráním.
+- Anglické slovíčko je součástí běžných úkolů, s hlasovým přehráním. Každá lokalita navíc obsahuje aktivní poslechový úkol: slovo → obrázek, barva + předmět, ve vyšší obtížnosti také počet. Obrázková nápověda vysvětluje význam. Český pokyn a anglické zadání přehrává každý svůj jazykový hlas.
 - Pokrok se ukládá v localStorage. Záloha a obnova JSON v rodičovském nastavení.
 - Bez účtu, reklam, analytických skriptů, knihoven nebo externích obrazových zdrojů.
-- 229 pevných hlasových nahrávek: česká Kora (193) a anglická slovíčka (36). Krátké konverzační pokyny, sjednocená hlasitost, opakování a zastavení. Během hry se nepoužívá hlasový generátor zařízení.
+- 258 pevných hlasových nahrávek: česká Kora (196) a anglická slovíčka a spojení (62). Krátké konverzační pokyny, sjednocená hlasitost, opakování a zastavení. Během hry se nepoužívá hlasový generátor zařízení.
 - Vlastní velké vektorové ilustrace nástrojů, předmětů, navigace a dějových obrázků; vzhled nezávisí na emoji fontu telefonu.
 
 ## Spuštění a sestavení
@@ -43,3 +43,5 @@ Podklady: [Natural History Museum – dinosauři](https://www.nhm.ac.uk/discover
 Úvod má jednu hlavní akci Hrát. Obtížnost a technické informace patří do rodičovského nastavení. Úlohy mají krátký pokyn, velké obrázky a Koru pro poslech. Příběhy, nápovědy a fakta se zobrazují na vyžádání. Přírodovědné možnosti lze nechat přečíst a právě čtený obrázek se zvýrazní. Odměna používá obrázek a tři kroky k vejci. Barevnější prostředí zachovává textové a tvarové vodítko; animace respektují omezení pohybu v zařízení.
 
 Při úpravě jsme vycházeli z vizuálního a hlasového vedení [Khan Academy Kids](https://blog.khanacademy.org/supporting-english-language-acquisition-with-khan-academy-kids/), doporučení pro jasné instrukce od [NN/g](https://www.nngroup.com/articles/kids-cognition/) a jednoduchého hravého pojetí [Sago Mini](https://sagomini.com/apps/). Jde o návrhovou inspiraci; hra zatím neprošla uživatelským testováním s dětmi.
+
+Čtyři obrázkové příběhy mají 16 samostatných scén (líhnutí, zkamenění, výprava, růst stromu). Zachovávají shodný pohled a mění celý děj a prostředí. Logo v hlavičce i favicon tvoří tříprstá stopa T-rexe. Testy navíc kontrolují 2 100 variant anglického poslechu a přepnutí mezi českou a anglickou nahrávkou.

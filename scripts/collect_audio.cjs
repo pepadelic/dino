@@ -25,6 +25,8 @@ run('LOCATIONS').forEach(l=>{add(l.story);add(l.fact)});
 run('Object.values(TOOLS)').forEach(t=>{add(t.name+'.');add(t.use);add(t.english,'en-GB')});
 run('NATURE').forEach(q=>{add(q.q);add(q.fact);[q.a,...q.no].forEach(x=>add(x[1]))});
 run('STORIES').forEach(s=>add(s.fact));
+run('ENGLISH_WORDS').forEach(w=>add(w.en,'en-GB'));
+for(const noun of ['egg','fish'])for(let color=0;color<4;color++)for(const count of [1,2,3])add(run(`englishPhrase({noun:'${noun}',color:${color},count:${count}})`),'en-GB');
 run('WORDS').forEach(w=>{add(w[0]);add('Řekni si: '+w[0].toLocaleLowerCase('cs')+'. Které písmenko slyšíš?');add(w[2],'en-GB')});
 run('PAL').forEach(c=>{add('Barva: '+c.cs+'.');add(c.en,'en-GB')});
 ['kruh','trojúhelník','čtverec'].forEach(s=>add('Tvar: '+s+'.'));['malý','velký'].forEach(s=>add('Velikost: '+s+'.'));

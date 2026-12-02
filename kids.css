@@ -13,3 +13,43 @@ body[data-screen=task] main{padding:10px 11px 24px}.task-top{gap:12px;margin-bot
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .choice.is-reading-option{outline:4px solid #349bcd;outline-offset:2px;background:#e4f5ff}
+/* Clear story panels: large scenes in two columns, with the same viewpoint per story. */
+.task-order .story-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.task-order .story-choices .choice{min-height:200px;padding:12px;opacity:1}
+.task-order .story-choices .choice.selected{opacity:.42}
+.task-order .story-choices .story-scene{height:158px;width:100%;max-width:230px}
+.task-order .story-slots .story-scene{max-width:155px;height:90px}
+.task-order .story-slot{min-height:132px}
+.task-order .story-choices small{font-size:16px}
+.listen-board{display:flex;justify-content:center;margin:18px 0}
+.listen-word{min-height:78px;gap:15px;font-size:23px;border-radius:24px}
+.listen-word .illustration{width:42px;height:42px}
+.task-english .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.task-english .choice{min-height:150px}
+.task-english .choices.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.english-objects{display:flex;align-items:center;justify-content:center;gap:3px;width:100%}
+.english-objects .illustration{width:85px;height:100px;min-width:0;flex:0 1 85px}
+.english-help{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.learn-picture{display:flex;align-items:center;width:135px;height:80px}
+.learn-picture>.illustration{width:70px;height:70px;margin:auto}
+.learn-picture .illustration{height:70px}
+.learned-word{display:flex;gap:9px;justify-content:center;align-items:center;margin:15px auto 0;flex-wrap:wrap}
+.learned-word span{font-size:15px}
+.brandmark .trex-logo{width:34px;height:34px}
+@media(max-width:650px){
+ .task-order .story-choices{gap:10px}
+ .task-order .story-choices .choice{min-height:150px;padding:7px 5px}
+ .task-order .story-choices .story-scene{height:auto;aspect-ratio:4/3;max-width:200px}
+ .task-order .story-choices small{font-size:12px}
+ .task-order .story-slots .story-scene{height:51px}
+ .task-order .story-slot{min-height:94px}
+ .task-english .choice{min-height:126px}
+ .task-english .choices.three .choice{min-height:114px}
+ .english-objects .illustration{height:81px;max-width:80px}
+ .english-objects.count-3 .illustration{height:68px}
+ .listen-word{min-height:68px;font-size:20px}
+ .listen-word .illustration{width:35px;height:35px}
+ .brandmark .trex-logo{width:29px;height:29px}
+}
+
+.brandmark{background:#ffd45e;border:2px solid #f2bc3b}

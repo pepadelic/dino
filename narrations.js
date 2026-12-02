@@ -17,8 +17,10 @@ criteria:'Který obrázek má všechny tyhle vlastnosti?',
 letterHelp:'Řekni slovo pomalu. Co chybí?',
 ready:'Ahoj! Jsem Kora, tvoje parťačka na výpravě. Pojď, čeká nás dino dobrodružství!',
 choices:'Poslechni si obrázky zleva doprava.',
+englishHelp:'Tenhle obrázek patří ke slovu. Poslechni si ho a zkus ho najít.',
 };
 const SPOKEN_TASKS={
+english:'Poslechni si anglicky a najdi obrázek!',
 pattern:'Co patří místo otazníku? Ťukni na obrázek!',
 math:'Kolik vajíček? Spočítej je a vyber číslo!',
 letters:'Jedno písmenko se schovalo. Najdeš ho? Ouško ti řekne, co je na obrázku.',
@@ -33,5 +35,5 @@ memory:'Otoč dvě kartičky. Najdeme stejné dvojice!',
 dig:'Pod pískem jsou kosti! Vyber jemný nástroj a očisti je.',
 classify:'Který obrázek patří ke značkám?',
 };
-function taskNarration(t){const clips=t.scenario?[t.scenario]:[SPOKEN_TASKS[t.type]];if(t.type==='classify'){clips.push('Barva: '+PAL[t.target.color].cs+'.');if(t.level>0)clips.push('Tvar: '+['kruh','trojúhelník','čtverec'][t.target.shape]+'.');if(t.level===2)clips.push('Velikost: '+(t.target.size===45?'malý':'velký')+'.');}return clips;}
+function taskNarration(t){if(t.type==='english')return [SPOKEN_TASKS.english,{text:t.word[0],lang:'en-GB'}];const clips=t.scenario?[t.scenario]:[SPOKEN_TASKS[t.type]];if(t.type==='classify'){clips.push('Barva: '+PAL[t.target.color].cs+'.');if(t.level>0)clips.push('Tvar: '+['kruh','trojúhelník','čtverec'][t.target.shape]+'.');if(t.level===2)clips.push('Velikost: '+(t.target.size===45?'malý':'velký')+'.');}return clips;}
 function rewardNarration(){const r=lastReward;return [r.hatch?NARRATION.hatch:r.newTool?NARRATION.newTool:r.finished?NARRATION.finished:[NARRATION.success,NARRATION.success2,NARRATION.success3][total()%3]];}
