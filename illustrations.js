@@ -108,3 +108,16 @@ function englishArt(v){
  const art=iconArt(icon).replaceAll(v.noun==='egg'?'#efd7a5':'#71afc1',PAL[v.color].hex);
  return `<span class="english-objects count-${v.count}" aria-hidden="true">${Array.from({length:v.count},()=>art).join('')}</span>`;
 }
+/* Science answers show the action itself instead of a symbolic category icon. */
+function natureScene(id){
+ if(id==='feather-warm')return `<svg class="nature-scene" viewBox="0 0 180 140" aria-hidden="true"><rect x="3" y="3" width="174" height="134" rx="19" fill="#ddf2fc"/><path d="M8 118Q92 100 172 119" fill="none" stroke="#fff" stroke-width="14"/><g stroke="#75b1d0" stroke-width="3" stroke-linecap="round"><path d="M23 17v22M13 28h21M16 20l15 16M16 36l15-16M153 53v22M142 64h22M146 56l15 16M146 72l15-16"/></g><ellipse cx="91" cy="88" rx="53" ry="35" fill="#ffdd91"/><path d="M48 86L24 70L34 101L57 108Q72 120 108 112L121 97L137 82L149 73L133 65Q128 45 109 52L96 66L76 61L70 70L61 64L57 76L48 73Z" fill="#d9935e" stroke="#705c43" stroke-width="3" stroke-linejoin="round"/><path d="M62 80l7 8 8-11M81 83l8 8 9-12M53 95l7 8 9-9M76 99l7 7 9-10M99 96l7 6 8-9" fill="none" stroke="#f8d69b" stroke-width="5" stroke-linecap="round"/><path d="M76 114v10h10M108 111v13h10" fill="none" stroke="#705c43" stroke-width="4"/><circle cx="125" cy="68" r="3.5" fill="#2d443b"/><path d="M62 46q-7-8 0-16M84 40q-7-8 0-16M105 41q-7-8 0-16" fill="none" stroke="#eaa149" stroke-width="4" stroke-linecap="round"/></svg>`;
+ const animal=`<g stroke="#315b64" stroke-width="3" stroke-linejoin="round"><path d="M30 91L12 85L35 78Q59 64 91 79Q109 81 115 51Q117 30 137 32Q152 33 151 43L133 47Q135 80 111 91L128 110L108 105L91 96L66 98L43 113L46 95Z" fill="#73b8ad"/><circle cx="141" cy="39" r="3" fill="#273e42"/></g>`;
+ const surface=id==='sea-breathe';
+ let background=surface?'<rect x="3" y="3" width="174" height="134" rx="19" fill="#e7f7fc"/><path d="M3 62Q20 55 38 62T73 62T108 62T143 62T177 62V118Q177 137 158 137H22Q3 137 3 118Z" fill="#80c9e2"/>':'<rect x="3" y="3" width="174" height="134" rx="19" fill="#80c9e2"/><path d="M6 22Q24 15 42 22T78 22T114 22T150 22T174 22" fill="none" stroke="#d7f4fa" stroke-width="4"/>';
+ let props='';
+ if(id==='sea-bottom')props='<path d="M4 115Q45 103 91 116T176 115V120Q176 137 156 137H23Q4 137 4 120Z" fill="#d9bb83"/><path d="M14 111l9-13 16 15M137 121l11-15 17 16" fill="#a0a99b"/>';
+ if(id==='sea-cave')props='<path d="M6 135V47L32 20L126 23L174 62V135H149V73Q89 42 39 78V135Z" fill="#708d92"/><path d="M39 135V78Q89 42 149 73V135Z" fill="#477d91"/>';
+ const displayAnimal=surface?animal:`<g transform="translate(12 35) scale(.82)">${animal}</g>`;
+ if(id==='sea-sand')props='<path d="M3 86Q46 61 92 89T177 86V118Q177 137 158 137H22Q3 137 3 118Z" fill="#dfc18a"/><path d="M16 103Q49 86 80 108M104 119l43-5" fill="none" stroke="#b89b69" stroke-width="4"/>';
+ return `<svg class="nature-scene" viewBox="0 0 180 140" aria-hidden="true">${background}${id==='sea-cave'?props:''}${displayAnimal}${id!=='sea-cave'?props:''}${surface?'<path d="M130 20q9-10 22-1M150 28l15-2" fill="none" stroke="#8ab2bf" stroke-width="3" stroke-linecap="round"/>':''}</svg>`;
+}

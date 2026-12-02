@@ -9,7 +9,7 @@
 - Anglické slovíčko je součástí běžných úkolů, s hlasovým přehráním. Každá lokalita navíc obsahuje aktivní poslechový úkol: slovo → obrázek, barva + předmět, ve vyšší obtížnosti také počet. Obrázková nápověda vysvětluje význam. Český pokyn a anglické zadání přehrává každý svůj jazykový hlas.
 - Pokrok se ukládá v localStorage. Záloha a obnova JSON v rodičovském nastavení.
 - Bez účtu, reklam, analytických skriptů, knihoven nebo externích obrazových zdrojů.
-- 258 pevných hlasových nahrávek: česká Kora (196) a anglická slovíčka a spojení (62). Krátké konverzační pokyny, sjednocená hlasitost, opakování a zastavení. Během hry se nepoužívá hlasový generátor zařízení.
+- 259 pevných hlasových nahrávek: česká Kora (197) a anglická slovíčka a spojení (62). Krátké konverzační pokyny, sjednocená hlasitost, opakování a zastavení. Během hry se nepoužívá hlasový generátor zařízení.
 - Vlastní velké vektorové ilustrace nástrojů, předmětů, navigace a dějových obrázků; vzhled nezávisí na emoji fontu telefonu.
 
 ## Spuštění a sestavení
@@ -45,3 +45,7 @@ Podklady: [Natural History Museum – dinosauři](https://www.nhm.ac.uk/discover
 Při úpravě jsme vycházeli z vizuálního a hlasového vedení [Khan Academy Kids](https://blog.khanacademy.org/supporting-english-language-acquisition-with-khan-academy-kids/), doporučení pro jasné instrukce od [NN/g](https://www.nngroup.com/articles/kids-cognition/) a jednoduchého hravého pojetí [Sago Mini](https://sagomini.com/apps/). Jde o návrhovou inspiraci; hra zatím neprošla uživatelským testováním s dětmi.
 
 Čtyři obrázkové příběhy mají 16 samostatných scén (líhnutí, zkamenění, výprava, růst stromu). Zachovávají shodný pohled a mění celý děj a prostředí. Logo v hlavičce i favicon tvoří tříprstá stopa T-rexe. Testy navíc kontrolují 2 100 variant anglického poslechu a přepnutí mezi českou a anglickou nahrávkou.
+
+Po vylíhnutí následuje odměna: vybarvení těla a puntíků mláděte. Barvy i rozpracovaná odměna se ukládají a jsou součástí zálohy. Dokončení vybarvování nebo lokality vrací dítě na mapu, kde si samo vybírá další cestu. Mládě lze znovu vybarvit v líhni. Starší uložený pokrok zůstává zachovaný. Testy ověřují všech 28 odměn, obnovení po zavření a importu a volbu trasy z mapy.
+
+Plesiosaurus se v úloze vynořuje pro vzduch; možnosti ukazují stejné zvíře v odlišných prostředích. Teplo z peří ilustruje opeřený dinosaurus ve sněhu. Podklady: [MNHN – plesiosauři a pliosauři](https://www.mnhn.fr/fr/plesiosaures-et-pliosaures), [Natural History Museum – peří velociraptora](https://www.nhm.ac.uk/discover/velociraptor-facts.html).

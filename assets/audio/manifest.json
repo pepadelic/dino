@@ -108,16 +108,16 @@
     "sha256": "7e3ae0970682a117c586d346822222a5e389f184de4e4c92905d59fa720603c9"
   },
   {
-    "key": "cs-CZ|Křup! Ahoj, malý kamaráde! Vajíčko se vylíhlo!",
-    "text": "Křup! Ahoj, malý kamaráde! Vajíčko se vylíhlo!",
+    "key": "cs-CZ|Křup! Ahoj, malý kamaráde! Pojď mu vybrat barvy!",
+    "text": "Křup! Ahoj, malý kamaráde! Pojď mu vybrat barvy!",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "-3%",
     "pitch": "+0Hz",
-    "file": "assets/audio/3c581a1b9d3bf135.mp3",
+    "file": "assets/audio/d86cf81537feb8bc.mp3",
     "duration": 6.48,
     "bytes": 52461,
-    "sha256": "a02c9b068c903a22bfb466774ec5afafce67736ed970155ccfa71e094b3cad22"
+    "sha256": "31d9175fa33028967a741ebda8a504fb2e1c695534e31d247a171ac064c384b2"
   },
   {
     "key": "cs-CZ|Jé, nový nástroj! Další cesta je otevřená!",
@@ -202,6 +202,18 @@
     "duration": 3.336,
     "bytes": 27309,
     "sha256": "cea0be434a7a512fd2c183e7a64631dac789aaf222099012a586b8c2f9db14ea"
+  },
+  {
+    "key": "cs-CZ|Vybarvíme kamaráda! Vyber barvu pro tělo a pro puntíky. Pak se vrátíme na mapu.",
+    "text": "Vybarvíme kamaráda! Vyber barvu pro tělo a pro puntíky. Pak se vrátíme na mapu.",
+    "lang": "cs-CZ",
+    "voice": "cs-CZ-VlastaNeural",
+    "rate": "-3%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/6149c835be40c0e6.mp3",
+    "duration": 8.496,
+    "bytes": 68589,
+    "sha256": "f927b872f9fd0b43e05fdf05e24c3d2bd21994e11bd53d603dd2514c488ab2ec"
   },
   {
     "key": "cs-CZ|Tenhle obrázek patří ke slovu. Poslechni si ho a zkus ho najít.",
@@ -300,16 +312,16 @@
     "sha256": "ff3f49ffa80359aa63d175565b5d8abb12f230a33bc32eb1b801bf5015b5fcba"
   },
   {
-    "key": "cs-CZ|Od malého k velkému. Ťukni nejdřív na nejmenšího!",
-    "text": "Od malého k velkému. Ťukni nejdřív na nejmenšího!",
+    "key": "cs-CZ|Seřaď od malého k velkému. Ťukni nejdřív na nejmenšího!",
+    "text": "Seřaď od malého k velkému. Ťukni nejdřív na nejmenšího!",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "-3%",
     "pitch": "+0Hz",
-    "file": "assets/audio/1b9db515a98434ad.mp3",
-    "duration": 5.592,
-    "bytes": 45357,
-    "sha256": "be7dcefa4db3ecf9be1569cdf56c0684d1eb13cfcece0dfa90ea4fe42689004e"
+    "file": "assets/audio/fc6ec739ec8f2e26.mp3",
+    "duration": 6.048,
+    "bytes": 49005,
+    "sha256": "e6a451631685972b75959184cdde2d6ee57d0ea0ec1da823134e6b9dfb9ff1a4"
   },
   {
     "key": "cs-CZ|Který obrázek doplní tabulku? Koukni na tvary a barvy!",
@@ -1248,76 +1260,76 @@
     "sha256": "d8051b93964c4d2729392c99c24efb564e2783cb9476e5772c373124aa77e815"
   },
   {
-    "key": "cs-CZ|Plesiosaurus žil v moři. Do které skupiny patřil?",
-    "text": "Plesiosaurus žil v moři. Do které skupiny patřil?",
+    "key": "cs-CZ|Plesiosaurus dýchal vzduch. Kde se mohl nadechnout?",
+    "text": "Plesiosaurus dýchal vzduch. Kde se mohl nadechnout?",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "-3%",
     "pitch": "+0Hz",
-    "file": "assets/audio/b95e4f8ebb1e2650.mp3",
-    "duration": 5.256,
-    "bytes": 42669,
-    "sha256": "86a06ac7ee37dab381ddaabbd09d331ad6a489e3d0a51a4aca9c2992a280547d"
+    "file": "assets/audio/68a36378b537e078.mp3",
+    "duration": 5.4,
+    "bytes": 43821,
+    "sha256": "2d3361d35272ad1b0ceb8c8ba01d972ed8e1b97e29b8cffc51fda770fd046899"
   },
   {
-    "key": "cs-CZ|Plesiosaurus byl plaz dýchající vzduch. Mořští plazi nejsou dinosauři.",
-    "text": "Plesiosaurus byl plaz dýchající vzduch. Mořští plazi nejsou dinosauři.",
+    "key": "cs-CZ|Plesiosaurus se musel vynořit k hladině, aby se nadechl vzduchu. Byl to mořský plaz, ne dinosaurus.",
+    "text": "Plesiosaurus se musel vynořit k hladině, aby se nadechl vzduchu. Byl to mořský plaz, ne dinosaurus.",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "-3%",
     "pitch": "+0Hz",
-    "file": "assets/audio/1797fe13ec16aa0a.mp3",
-    "duration": 7.104,
-    "bytes": 57453,
-    "sha256": "7a9b0d59e49cd965a236a14ccb052b3ba4c748236b247ca87ac8e2adace54e94"
+    "file": "assets/audio/410ec8f9d96633d3.mp3",
+    "duration": 9.0,
+    "bytes": 72621,
+    "sha256": "648ec70a26c6da4e087cfa556d12d07c8d8857ce823bdde3c03ff58133ffa993"
   },
   {
-    "key": "cs-CZ|Mořští plazi",
-    "text": "Mořští plazi",
+    "key": "cs-CZ|Na hladině",
+    "text": "Na hladině",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "-3%",
     "pitch": "+0Hz",
-    "file": "assets/audio/2e27b0d692eeda38.mp3",
-    "duration": 2.088,
-    "bytes": 17325,
-    "sha256": "e3d8304a9f14ef2fd8b3807bda256f3f9b6689b76fae2375ee5921b7a960bad6"
-  },
-  {
-    "key": "cs-CZ|Ryby",
-    "text": "Ryby",
-    "lang": "cs-CZ",
-    "voice": "cs-CZ-VlastaNeural",
-    "rate": "-3%",
-    "pitch": "+0Hz",
-    "file": "assets/audio/b64d87490cd4c27d.mp3",
+    "file": "assets/audio/4af1b3463b818910.mp3",
     "duration": 1.872,
     "bytes": 15597,
-    "sha256": "98fee13558438a6c0abd924adde2bfe924a93cf11104e222fb2e4be2d9b453c3"
+    "sha256": "d63593296f7b22670957321616f4b03f010599dd1fed95c3bc0890b8115a62e1"
   },
   {
-    "key": "cs-CZ|Dinosauři",
-    "text": "Dinosauři",
+    "key": "cs-CZ|Na dně moře",
+    "text": "Na dně moře",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "-3%",
     "pitch": "+0Hz",
-    "file": "assets/audio/1996057d7c8e5e5c.mp3",
-    "duration": 1.896,
-    "bytes": 15789,
-    "sha256": "088aee190d6ca7fc1473dbb60399376cc2083a4f1acdef2d2fec80a444822be3"
+    "file": "assets/audio/302872d63eae3c32.mp3",
+    "duration": 1.92,
+    "bytes": 15981,
+    "sha256": "dd72ea2735c56f280d3ae4aa730ffe730206b079a56d4f7c906df9fcc9b179d3"
   },
   {
-    "key": "cs-CZ|Savci",
-    "text": "Savci",
+    "key": "cs-CZ|V podvodní jeskyni",
+    "text": "V podvodní jeskyni",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "-3%",
     "pitch": "+0Hz",
-    "file": "assets/audio/cfd6c8df0a0ceba0.mp3",
-    "duration": 1.872,
-    "bytes": 15597,
-    "sha256": "bea627b854ef86f0cb11fa1c72c8202c634057e2446a30596c8324fbfdb8b575"
+    "file": "assets/audio/bd39bb3aebeb2cb3.mp3",
+    "duration": 2.352,
+    "bytes": 19437,
+    "sha256": "46863bbfa13b4da385dbbbf5f6f8e9a4c70316107808df96e70c2ff2986eb074"
+  },
+  {
+    "key": "cs-CZ|Pod pískem",
+    "text": "Pod pískem",
+    "lang": "cs-CZ",
+    "voice": "cs-CZ-VlastaNeural",
+    "rate": "-3%",
+    "pitch": "+0Hz",
+    "file": "assets/audio/b4ed255790ba2a31.mp3",
+    "duration": 2.064,
+    "bytes": 17133,
+    "sha256": "5893354034fa23b378bc1492373252c40d584c6a802a32f772503c61ce0f758f"
   },
   {
     "key": "cs-CZ|Co pomáhá rybě plavat?",
@@ -1536,16 +1548,16 @@
     "sha256": "460c236d976569ca5a73ec656f2b53ba890feb400efb98b56f4f200e41cbef6e"
   },
   {
-    "key": "cs-CZ|Proč měl opeřený dinosaurus peří, i když nelétal?",
-    "text": "Proč měl opeřený dinosaurus peří, i když nelétal?",
+    "key": "cs-CZ|Jak mohlo peří pomáhat dinosaurovi v chladu?",
+    "text": "Jak mohlo peří pomáhat dinosaurovi v chladu?",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "-3%",
     "pitch": "+0Hz",
-    "file": "assets/audio/4ca384f682826c17.mp3",
-    "duration": 4.8,
-    "bytes": 39021,
-    "sha256": "af3d3563045ebd567d479bd403475376b3571516391e7c5ea8a46bec0504bbfe"
+    "file": "assets/audio/2e81ae6c48c84315.mp3",
+    "duration": 3.744,
+    "bytes": 30573,
+    "sha256": "24a92ed87b748c9efcfded3b3b181975e2a8dcfed07671b4c9df91a7bbc042ec"
   },
   {
     "key": "cs-CZ|Peří mohlo pomáhat udržet teplo a sloužit k předvádění. Nelétali všichni opeření dinosauři.",
@@ -1560,16 +1572,16 @@
     "sha256": "9ad483cac7639b43e4e42649f882c33b60e1303b4580c5a59852d3ddc76e4bb4"
   },
   {
-    "key": "cs-CZ|Mohlo ho zahřívat",
-    "text": "Mohlo ho zahřívat",
+    "key": "cs-CZ|Udržovalo ho v teple",
+    "text": "Udržovalo ho v teple",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "-3%",
     "pitch": "+0Hz",
-    "file": "assets/audio/36da2b0785d22388.mp3",
-    "duration": 2.352,
-    "bytes": 19437,
-    "sha256": "65b6aa83823e3831a14ff207c86ad989fcbb9e85e52e63d0d9a6c4559aa1a462"
+    "file": "assets/audio/6236928d6789058a.mp3",
+    "duration": 2.328,
+    "bytes": 19245,
+    "sha256": "e14c569c9e30f5bf4fbc4277427e292a9476b15922684d23938506160dc86c88"
   },
   {
     "key": "cs-CZ|Nahrazovalo zuby",

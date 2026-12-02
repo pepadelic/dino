@@ -6,8 +6,9 @@ for(let level=0;level<3;level++)for(let loc=0;loc<14;loc++)for(let step=0;step<6
 assert.equal(g.run('unlocked(0)'),true);for(let i=1;i<14;i++)assert.equal(g.run(`unlocked(${i})`),false);
 g.run('state.started=true;state.sound=false;save();');
 // Complete every branch through real event handlers, checking locks, rewards and duplicate submissions.
-for(let loc=0;loc<14;loc++){assert.equal(g.run(`unlocked(${loc})`),true,`location ${loc} reachable`);g.click('start',loc);for(let step=0;step<6;step++){let t=JSON.parse(g.run('JSON.stringify(task)'));assert.equal(t.loc,loc);assert.equal(t.step,step);if(t.options){let wrong=t.options.findIndex(o=>!o.correct),correct=t.options.findIndex(o=>o.correct),before=g.run('total()');g.click('answer',wrong);assert.equal(g.run('total()'),before);g.click('answer',correct);}else if(t.type==='difference'){t.changed.forEach(i=>g.click('diff',i));}else if(t.cards){t.cards.map((c,i)=>[c.rank,i]).sort((a,b)=>a[0]-b[0]).forEach(([,i])=>g.click('order',i));g.click('check-order');}else if(t.type==='memory'){for(let icon of new Set(t.deck))t.deck.forEach((x,i)=>{if(x===icon)g.click('memory',i)});}else if(t.type==='dig'){g.click('dig-tool',0,'brush');t.holes.forEach((x,i)=>{if(x==='🦴')g.click('dig',i)});}else throw Error(t.type);assert.equal(g.run('view'),'reward');let total=g.run('total()');g.run('win()');assert.equal(g.run('total()'),total,'double reward protection');if(step<5)g.click('next-task');}assert.equal(g.run(`state.done[${loc}]`),6);}
+for(let loc=0;loc<14;loc++){assert.equal(g.run(`unlocked(${loc})`),true,`location ${loc} reachable`);g.click('start',loc);for(let step=0;step<6;step++){let t=JSON.parse(g.run('JSON.stringify(task)'));assert.equal(t.loc,loc);assert.equal(t.step,step);if(t.options){let wrong=t.options.findIndex(o=>!o.correct),correct=t.options.findIndex(o=>o.correct),before=g.run('total()');g.click('answer',wrong);assert.equal(g.run('total()'),before);g.click('answer',correct);}else if(t.type==='difference'){t.changed.forEach(i=>g.click('diff',i));}else if(t.cards){t.cards.map((c,i)=>[c.rank,i]).sort((a,b)=>a[0]-b[0]).forEach(([,i])=>g.click('order',i));g.click('check-order');}else if(t.type==='memory'){for(let icon of new Set(t.deck))t.deck.forEach((x,i)=>{if(x===icon)g.click('memory',i)});}else if(t.type==='dig'){g.click('dig-tool',0,'brush');t.holes.forEach((x,i)=>{if(x==='🦴')g.click('dig',i)});}else throw Error(t.type);assert.equal(g.run('view'),'reward');let total=g.run('total()');g.run('win()');assert.equal(g.run('total()'),total,'double reward protection');if(g.run('lastReward.hatch')){g.click('next-task');assert.equal(g.run('view'),'reward','hatch cannot skip colouring');g.click('baby-open',g.run('hatched()-1'));assert.equal(g.run('view'),'baby-paint');g.click('baby-colour',loc%8);g.click('baby-part',1);g.click('baby-colour',(loc+3)%8);g.click('baby-finish');assert.equal(g.run('view'),'map');assert.equal(g.run('state.pendingBaby'),null);if(step<5)g.click('start',loc);}else if(step<5)g.click('next-task');else{g.click('map');assert.equal(g.run('view'),'map');}}assert.equal(g.run(`state.done[${loc}]`),6);}
 assert.equal(g.run('total()'),84);assert.equal(g.run('hatched()'),28);assert.equal(g.run('nextSite()'),-1);
+assert.equal(g.run('state.babyPaint.filter(p=>p.every(c=>c!==null)).length'),28);
 const restored=setup(g.saved());assert.equal(restored.run('total()'),84);assert.equal(restored.run('hasTool("compass")'),true);
 g.click('replay',0);let t=g.run('task.options.findIndex(o=>o.correct)');g.click('answer',t);assert.equal(g.run('total()'),84,'replay cannot farm hatchlings');
 const broken=setup(null,true);assert.equal(broken.run('storageOK'),false);broken.run('state.started=true;state.sound=false;start(0)');assert.equal(broken.run('view'),'task');
@@ -79,3 +80,37 @@ ui.click('hint');assert.equal(ui.run('session.hint'),true);assert.equal(ui.run('
 ui.run('stopSound();intro()');assert.equal(ui.nodes.get('#navigation').hidden,true,'single clear start on welcome screen');
 ui.click('begin');assert.equal(ui.run('view'),'task');assert.equal(ui.run('state.level'),1,'default remains 6+');
 console.log('PASS: optional story, hint, listening controls and simplified onboarding preserve puzzle and progress.');
+
+// Colouring is an earned, durable reward, independent for each hatchling.
+const colour=setup();colour.run('state.started=true;state.sound=false;state.done[0]=2;start(0)');
+colour.click('answer',colour.run('task.options.findIndex(o=>o.correct)'));
+assert.equal(colour.run('state.pendingBaby'),0);
+assert.ok(colour.nodes.get('#app').innerHTML.includes('data-action="baby-open"'));
+assert.ok(!colour.nodes.get('#app').innerHTML.includes('data-action="next-task"'));
+const resumed=setup(colour.saved());assert.equal(resumed.run('view'),'baby-paint');
+resumed.click('baby-finish');assert.equal(resumed.run('view'),'baby-paint','empty painting cannot finish');
+resumed.click('baby-colour',4);resumed.click('baby-part',1);resumed.click('baby-colour',7);
+const paintedReload=setup(resumed.saved());assert.equal(paintedReload.run('view'),'baby-paint');
+assert.deepEqual(JSON.parse(paintedReload.run('JSON.stringify(state.babyPaint[0])')),[4,7]);
+paintedReload.click('baby-finish');assert.equal(paintedReload.run('view'),'map');assert.equal(paintedReload.run('state.done[0]'),3);
+assert.equal(paintedReload.run('state.pendingBaby'),null);paintedReload.click('nursery');
+assert.ok(paintedReload.nodes.get('#app').innerHTML.includes('data-action="baby-open"'));
+paintedReload.click('baby-open',0);paintedReload.click('baby-colour',2);paintedReload.click('baby-finish');
+assert.equal(paintedReload.run('total()'),3,'recolouring does not award progress');
+const legacy=setup(JSON.stringify({version:4,started:true,sound:false,done:[6,...Array(13).fill(0)],level:1}));
+assert.equal(legacy.run('hatched()'),2);assert.equal(legacy.run('state.pendingBaby'),null);assert.equal(legacy.run('view'),'map');
+const badPaint=setup(JSON.stringify({version:4,started:true,sound:false,done:[3,...Array(13).fill(0)],level:1,babyPaint:[[99,-1]],pendingBaby:27}));
+assert.equal(badPaint.run('state.babyPaint[0][0]'),null);assert.equal(badPaint.run('state.pendingBaby'),null);
+const chooser=setup(g.saved());chooser.click('next-site');assert.equal(chooser.run('view'),'map','legacy next-site action returns to choice');
+chooser.click('replay',0);chooser.run('session.step=5;newTask()');chooser.click('answer',chooser.run('task.options.findIndex(o=>o.correct)'));
+assert.equal(chooser.run('view'),'reward');assert.ok(!chooser.nodes.get('#app').innerHTML.includes('data-action="next-site"'));
+assert.ok(chooser.nodes.get('#app').innerHTML.includes('Vybrat na mapě'));
+assert.equal(chooser.run('TYPE_INFO.size[0]'),'Seřaď od malého k velkému');
+assert.ok(chooser.run("NATURE[1].a[0]==='sea-breathe'&&NATURE[5].a[0]==='feather-warm'"));
+(async()=>{
+ const imported=setup();await imported.run(`importProgress({size:1000,text:async()=>${JSON.stringify(resumed.saved())}})`);
+ assert.equal(imported.run('state.pendingBaby'),0);
+ assert.deepEqual(JSON.parse(imported.run('JSON.stringify(state.babyPaint[0])')),[4,7]);
+ imported.click('start',0);assert.equal(imported.run('view'),'baby-paint');
+ console.log('PASS: 28 colouring rewards; separate saved colours; reload/import resume; old saves; map choice after colouring and site completion.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

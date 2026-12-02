@@ -53,3 +53,37 @@ body[data-screen=task] main{padding:10px 11px 24px}.task-top{gap:12px;margin-bot
 }
 
 .brandmark{background:#ffd45e;border:2px solid #f2bc3b}
+/* A hatchling earns its own colouring screen, then the child chooses on the map. */
+.baby-painter{max-width:850px;margin:auto;background:#fffdf5;border:2px solid #efd9a4;border-radius:30px;padding:25px 30px;text-align:center;box-shadow:0 6px 0 #f2e8cd}
+.baby-painter .instruction{font-size:21px;margin:7px 0;color:#587264;font-weight:bold}
+.paint-canvas{background:linear-gradient(#def4fa 76%,#d9efbd 76%);border-radius:25px;margin:17px 0;padding:15px 25px}
+.paint-canvas>svg{display:block;width:100%;height:235px;max-width:490px;margin:auto}
+.paint-parts{display:flex;justify-content:center;gap:15px;margin:12px 0}
+.paint-part{display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid #b9d8d2;background:white;min-height:64px;padding:8px 18px;border-radius:18px;font-weight:bold;font-size:19px;color:#315749}
+.paint-part[aria-pressed=true]{background:#e1f4df;border-color:#448f65;box-shadow:0 3px 0 #94bc97}
+.part-symbol{color:var(--part-color);text-shadow:0 1px #577569;font-size:26px;display:flex;align-items:center}
+.body-symbol .illustration{width:49px;height:35px}
+.baby-palette{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px auto;max-width:630px}
+.paint-colour{background:var(--paint);width:57px;height:57px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #9eb8af,0 5px 0 #d4dfd6;font-size:30px;color:#183e34;font-weight:900}
+.paint-colour[aria-pressed=true]{outline:4px solid #355c51;outline-offset:3px}
+.paint-guide{font-size:15px;color:#6b7767;margin:16px 0 0}
+.baby-painter .play-button:disabled{opacity:.48;cursor:default}
+.baby-paint-label{font-size:14px;color:#366650}
+.baby-grid button.baby{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer}
+.pending-paint{text-align:center;background:#fff0b8;border-radius:22px;padding:13px;margin-bottom:18px}
+.task-nature .choice:has(.nature-scene){min-height:200px}
+.task-nature .choice .big:has(.nature-scene){width:100%;height:140px}
+.task-nature .nature-scene{width:100%;height:140px;max-width:200px}
+@media(max-width:650px){
+ .baby-painter{padding:15px 14px;border-radius:24px}
+ .paint-canvas{padding:8px;margin:12px 0}
+ .paint-canvas>svg{height:185px}
+ .paint-part{font-size:16px;min-height:58px;padding:7px 12px;gap:7px}
+ .baby-palette{display:grid;grid-template-columns:repeat(4,53px);gap:15px;margin:22px auto}
+ .paint-colour{width:53px;height:53px}
+ .baby-painter .play-button{font-size:19px;min-height:57px}
+ .task-nature .choice:has(.nature-scene){min-height:151px}
+ .task-nature .choice .big:has(.nature-scene){height:106px}
+ .task-nature .nature-scene{height:106px;max-width:150px}
+ .task-nature .choices.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
