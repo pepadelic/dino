@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,base64
 p=Path(__file__).parent
-css=(p/'game.css').read_text()
+css=(p/'game.css').read_text()+'\n'+(p/'kids.css').read_text()
 manifest=json.loads((p/'assets/audio/manifest.json').read_text())
 shared='\n'.join((p/f).read_text() for f in ['art.js','content.js','illustrations.js','narrations.js'])
 player='\n'.join((p/f).read_text() for f in ['audio.js','app.js'])

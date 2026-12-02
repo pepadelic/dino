@@ -18,7 +18,7 @@ console.log(`PASS: ${count} generated task variants; full 84-task expedition; to
 const clipKeys=new Set(manifest.map(e=>e.key));
 let spoken=0;
 for(let level=0;level<3;level++)for(let loc=0;loc<14;loc++)for(let step=0;step<6;step++)for(let seed=0;seed<50;seed++){
- const lines=JSON.parse(g.run(`(()=>{const t=makeTask(${loc},${step},${level},${seed});return JSON.stringify([...taskNarration(t,true).map(x=>audioKey(x)),audioKey(t.hint),audioKey(t.word[0],'en-GB'),...(t.type==='letters'?[audioKey(t.text)]:[])]);})()`));
+ const lines=JSON.parse(g.run(`(()=>{const t=makeTask(${loc},${step},${level},${seed});return JSON.stringify([...taskNarration(t,true).map(x=>audioKey(x)),audioKey(t.hint),audioKey(t.fact),audioKey(t.word[0],'en-GB'),...(t.type==='nature'?t.options.map(o=>audioKey(o.label)):[]),...(t.type==='letters'?[audioKey(t.text)]:[])]);})()`));
  for(const key of lines){assert.ok(clipKeys.has(key),`Missing recording ${key}`);spoken++;}
 }
 const markup=g.run('illustrateMarkup(\'<button aria-label="🥚"><span>🥚</span></button>\')');
@@ -42,3 +42,14 @@ async function audioTests(){
  console.log(`PASS: ${spoken} narration references; sequential audio, cancellation, replacement, mute, manual replay, playback rejection and navigation; vector markup.`);
 }
 audioTests().catch(e=>{console.error(e);process.exitCode=1;});
+
+// Optional story and listening controls must preserve the current puzzle and progress.
+const ui=setup();ui.run('state.started=true;state.sound=false;start(0)');
+const original=ui.run('JSON.stringify(task)'),before=ui.run('total()');
+assert.ok(!ui.nodes.get('#app').innerHTML.includes('class="context"'),'no automatic story paragraph');
+ui.click('story');assert.equal(ui.run('session.story'),true);assert.equal(ui.run('JSON.stringify(task)'),original);
+ui.click('story');assert.equal(ui.run('session.story'),false);assert.equal(ui.run('total()'),before);
+ui.click('hint');assert.equal(ui.run('session.hint'),true);assert.equal(ui.run('JSON.stringify(task)'),original);
+ui.run('stopSound();intro()');assert.equal(ui.nodes.get('#navigation').hidden,true,'single clear start on welcome screen');
+ui.click('begin');assert.equal(ui.run('view'),'task');assert.equal(ui.run('state.level'),1,'default remains 6+');
+console.log('PASS: optional story, hint, listening controls and simplified onboarding preserve puzzle and progress.');

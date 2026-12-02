@@ -9,7 +9,7 @@
 - Anglické slovíčko je součástí běžných úkolů, s hlasovým přehráním.
 - Pokrok se ukládá v localStorage. Záloha a obnova JSON v rodičovském nastavení.
 - Bez účtu, reklam, analytických skriptů, knihoven nebo externích obrazových zdrojů.
-- 179 pevných hlasových nahrávek: česká Kora (143) a anglická slovíčka (36). Klidnější tempo, sjednocená hlasitost, opakování a zastavení. Během hry se nepoužívá hlasový generátor zařízení.
+- 229 pevných hlasových nahrávek: česká Kora (193) a anglická slovíčka (36). Krátké konverzační pokyny, sjednocená hlasitost, opakování a zastavení. Během hry se nepoužívá hlasový generátor zařízení.
 - Vlastní velké vektorové ilustrace nástrojů, předmětů, navigace a dějových obrázků; vzhled nezávisí na emoji fontu telefonu.
 
 ## Spuštění a sestavení
@@ -22,11 +22,11 @@ python3 -m http.server 4173
 node tests/game.test.cjs
 ```
 
-Zdrojové soubory: `art.js` (původní kresby), `illustrations.js` (nové ilustrace), `content.js` (lokality a generátory), `narrations.js` (mluvené scénáře), `audio.js` (přehrávání), `app.js` (hraní a ukládání), `game.css` (vzhled).
+Zdrojové soubory: `art.js` (původní kresby), `illustrations.js` (nové ilustrace), `content.js` (lokality a generátory), `narrations.js` (mluvené scénáře), `audio.js` (přehrávání), `app.js` (hraní a ukládání), `game.css` a `kids.css` (vzhled).
 
-Nahrávky byly vytvořeny hlasy Microsoft `cs-CZ-VlastaNeural` (tempo −10 %) a `en-GB-SoniaNeural` (−12 %) přes edge-tts 7.4.2. Manifest uchovává přesný text, hlas a kontrolní součet. Pro nové texty spusťte `node scripts/collect_audio.cjs`, poté `python scripts/generate_audio.py` v prostředí s edge-tts a ffmpeg. Generátor vynechá existující nahrávky. Hlasitost se vyrovnává k −18 LUFS; zvuk je MP3, mono, 24 kHz, 64 kb/s.
+Nahrávky byly vytvořeny hlasy Microsoft `en-US-EmmaMultilingualNeural` pro češtinu (tempo 0 %, výška +2 Hz) a `en-GB-SoniaNeural` (−12 %) přes edge-tts 7.4.2. Manifest uchovává přesný text, hlas a kontrolní součet. Pro nové texty spusťte `node scripts/collect_audio.cjs`, poté `python scripts/generate_audio.py` v prostředí s edge-tts a ffmpeg. Generátor vynechá existující nahrávky. Hlasitost se vyrovnává k −18 LUFS; zvuk je MP3, mono, 24 kHz, 64 kb/s.
 
-Testy kontrolují 12 600 variant úloh ve třech obtížnostech, průchod všemi 84 úkoly, odemykání nástrojů, počty vylíhnutých dinosaurů, chybné odpovědi, opakované odměny, tréninkové opakování a obnovu úložiště. Navíc ověřují 44 400 odkazů na nahrávky a průběh přehrávání včetně zastavení, přerušení, změny stránky, ztlumení a odmítnutého automatického přehrání.
+Testy kontrolují 12 600 variant úloh ve třech obtížnostech, průchod všemi 84 úkoly, odemykání nástrojů, počty vylíhnutých dinosaurů, chybné odpovědi, opakované odměny, tréninkové opakování a obnovu úložiště. Navíc ověřují odkazy na nahrávky a průběh přehrávání včetně zastavení, přerušení, změny stránky, ztlumení a odmítnutého automatického přehrání.
 
 ## Vzdělávací poznámky
 
@@ -35,3 +35,9 @@ Hra používá původní úlohy inspirované běžnými principy logických a vi
 Mapa je příběhová a propojuje různá místa i geologická období. Mořští plazi nejsou dinosauři. Ptáci jsou žijící dinosauři. Růst jedince není evoluce. Líheň je pohádková herní odměna; zkamenělá vejce nemohou ožít.
 
 Podklady: [Natural History Museum – dinosauři](https://www.nhm.ac.uk/discover/what-are-dinosaurs.html), [vznik zkamenělin](https://www.nhm.ac.uk/discover/how-are-fossils-formed.html), [ichtyosauři](https://www.nhm.ac.uk/discover/what-is-an-ichthyosaur.html), [NAGC – Early Childhood](https://nagc.org/resource/resmgr/knowledge-center/position-statements/early_childhood_position_sta.pdf).
+
+## Dětské rozhraní · prosinec 2026
+
+Úvod má jednu hlavní akci Hrát. Obtížnost a technické informace patří do rodičovského nastavení. Úlohy mají krátký pokyn, velké obrázky a Koru pro poslech. Příběhy, nápovědy a fakta se zobrazují na vyžádání. Přírodovědné možnosti lze nechat přečíst a právě čtený obrázek se zvýrazní. Odměna používá obrázek a tři kroky k vejci. Barevnější prostředí zachovává textové a tvarové vodítko; animace respektují omezení pohybu v zařízení.
+
+Při úpravě jsme vycházeli z vizuálního a hlasového vedení [Khan Academy Kids](https://blog.khanacademy.org/supporting-english-language-acquisition-with-khan-academy-kids/), doporučení pro jasné instrukce od [NN/g](https://www.nngroup.com/articles/kids-cognition/) a jednoduchého hravého pojetí [Sago Mini](https://sagomini.com/apps/). Jde o návrhovou inspiraci; hra zatím neprošla uživatelským testováním s dětmi.

@@ -13,14 +13,14 @@ async def main():
   async with semaphore:
    if not path.exists() or path.stat().st_size<1000 or args.force:
     temp=Path(tempfile.gettempdir())/('dinostopy-'+path.stem+'.mp3')
-    for attempt in range(3):
+    for attempt in range(5):
      try:
-      await edge_tts.Communicate(entry['text'],entry['voice'],rate=entry['rate'],connect_timeout=20,receive_timeout=45).save(str(temp))
+      await edge_tts.Communicate(entry['text'],entry['voice'],rate=entry['rate'],pitch=entry.get('pitch','+0Hz'),connect_timeout=20,receive_timeout=45).save(str(temp))
       subprocess.run(['ffmpeg','-v','error','-y','-i',str(temp),'-af','loudnorm=I=-18:TP=-2:LRA=7','-ar','24000','-ac','1','-codec:a','libmp3lame','-b:a','64k',str(path)],check=True)
       temp.unlink(missing_ok=True);break
      except Exception as error:
-      if attempt==2:raise
-      print('Retry',path.name,type(error).__name__,flush=True);await asyncio.sleep(2*(attempt+1))
+      if attempt==4:raise
+      print('Retry',path.name,type(error).__name__,flush=True);await asyncio.sleep(min(12,3*(attempt+1)))
    duration=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',str(path)],text=True))
    if duration<.35:raise RuntimeError('Audio too short: '+entry['file'])
    entry.update(duration=round(duration,3),bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
