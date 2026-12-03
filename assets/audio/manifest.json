@@ -144,16 +144,16 @@
     "sha256": "a09e267e2230ca0ba6b1977a9a75ad5e4bd5a2aca355e7d24fc9d3a6064997d9"
   },
   {
-    "key": "cs-CZ|Jé, nový nástroj! Další cesta je otevřená!",
-    "text": "Jé, nový nástroj! Další cesta je otevřená!",
+    "key": "cs-CZ|Jé, nový nástroj! Ten se nám na výpravě bude hodit!",
+    "text": "Jé, nový nástroj! Ten se nám na výpravě bude hodit!",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "+0%",
     "pitch": "+4Hz",
-    "file": "assets/audio/34b4a05b846800f9.mp3",
-    "duration": 5.376,
-    "bytes": 43629,
-    "sha256": "0c3be4b29d29c98e1a32425c30b3a2862a5a5b60dc6589d9f7d688f9ac23ba14"
+    "file": "assets/audio/ff532c789ab0029f.mp3",
+    "duration": 5.592,
+    "bytes": 45357,
+    "sha256": "b592f9a87e839676b74abdd7f051b533399ecb307a493a261240a9e76efd3c2f"
   },
   {
     "key": "cs-CZ|To nevadí! Zkusíme to spolu ještě jednou.",
@@ -168,16 +168,16 @@
     "sha256": "39b790a973630bfda4ebbd6c6e2298b4af8a63ae3636fab782c0474fbd8a15e0"
   },
   {
-    "key": "cs-CZ|Tady nám chybí nástroj. Pojď, najdeme ho!",
-    "text": "Tady nám chybí nástroj. Pojď, najdeme ho!",
+    "key": "cs-CZ|Nejdřív dokončíme všechny úkoly v předchozím místě. Pojď, pokračujeme!",
+    "text": "Nejdřív dokončíme všechny úkoly v předchozím místě. Pojď, pokračujeme!",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "+0%",
     "pitch": "+4Hz",
-    "file": "assets/audio/dd7c22eb1121fc2d.mp3",
-    "duration": 4.92,
-    "bytes": 39981,
-    "sha256": "83d232d10b0f31c99eb8aaa593039077ec5f1f072eb0617def3b67ec2ffcfbc4"
+    "file": "assets/audio/193fc84cc4b831ad.mp3",
+    "duration": 6.72,
+    "bytes": 54381,
+    "sha256": "f9d776df2f0329048e260826876cf3d765215077759d6e50d634b15fd76d7ea3"
   },
   {
     "key": "cs-CZ|Který obrázek má všechny tyhle vlastnosti?",
@@ -228,16 +228,16 @@
     "sha256": "7dec26f870be381d6c8d3e9bbb79ba3cd905d7374ea1f38af38ab319417ee34a"
   },
   {
-    "key": "cs-CZ|Vybarvíme kamaráda! Vyber barvu pro tělo a pro puntíky. Pak se vrátíme na mapu.",
-    "text": "Vybarvíme kamaráda! Vyber barvu pro tělo a pro puntíky. Pak se vrátíme na mapu.",
+    "key": "cs-CZ|Vybarvíme kamaráda! Vyber barvu pro tělo a pro puntíky.",
+    "text": "Vybarvíme kamaráda! Vyber barvu pro tělo a pro puntíky.",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "+0%",
     "pitch": "+4Hz",
-    "file": "assets/audio/a67fd0eda8c33e17.mp3",
-    "duration": 8.256,
-    "bytes": 66669,
-    "sha256": "3b5f033a5ab72ec893f33a8ac0bd31d453c3c30a9d75af02d547c39837e5286e"
+    "file": "assets/audio/8fd13fd2738f4dd7.mp3",
+    "duration": 5.784,
+    "bytes": 46893,
+    "sha256": "8dd6af363788b5035fe65810f20bfcc382e56d6ec7fa25b4c9b02498b94f62d2"
   },
   {
     "key": "cs-CZ|Tenhle obrázek patří ke slovu. Poslechni si ho a zkus ho najít.",

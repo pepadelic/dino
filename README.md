@@ -5,7 +5,7 @@
 - 14 lokalit, 252 zastavení a 24 typů úkolů s generovanými variantami.
 - Výchozí obtížnost Badatel (6+), dále První stopy (4–5) a Velká výzva (7+).
 - Řady, počítání s vejci, písmena, rozdíly, dějové řazení, třídění podle vlastností, matice, paměť, stíny, nářadí a příroda.
-- Osm nástrojů odemyká návazné výpravy. Za každé tři nové úkoly se líhne dinosauří kamarád.
+- Osm nástrojů pomáhá na návazných výpravách. Další lokalita se odemkne po splnění všech 18 úkolů předchozí lokality. Za každé tři nové úkoly se líhne dinosauří kamarád.
 - Anglické slovíčko je součástí běžných úkolů, s hlasovým přehráním. Každá lokalita navíc obsahuje dva aktivní poslechové úkoly: slovo → obrázek, barva + předmět, ve vyšší obtížnosti také počet. Obrázková nápověda vysvětluje význam. Český pokyn a anglické zadání přehrává každý svůj jazykový hlas.
 - Pokrok se ukládá v localStorage. Záloha a obnova JSON v rodičovském nastavení.
 - Bez účtu, reklam, analytických skriptů, knihoven nebo externích obrazových zdrojů.
@@ -46,13 +46,13 @@ Při úpravě jsme vycházeli z vizuálního a hlasového vedení [Khan Academy 
 
 Čtyři obrázkové příběhy mají 16 samostatných scén (líhnutí, zkamenění, výprava, růst stromu). Zachovávají shodný pohled a mění celý děj a prostředí. Logo v hlavičce i favicon tvoří tříprstá stopa T-rexe. Testy navíc kontrolují 2 100 variant anglického poslechu a přepnutí mezi českou a anglickou nahrávkou.
 
-Po vylíhnutí následuje odměna: vybarvení těla a puntíků mláděte. Barvy i rozpracovaná odměna se ukládají a jsou součástí zálohy. Dokončení vybarvování nebo lokality vrací dítě na mapu, kde si samo vybírá další cestu. Mládě lze znovu vybarvit v líhni. Starší uložený pokrok zůstává zachovaný. Testy ověřují všech 84 odměn, obnovení po zavření a importu a volbu trasy z mapy.
+Po vylíhnutí následuje odměna: vybarvení těla a puntíků mláděte. Barvy i rozpracovaná odměna se ukládají a jsou součástí zálohy. Po vybarvení nově vylíhnutého mláděte dítě pokračuje dalším úkolem stejné lokality. Na mapu se automaticky vrátí až po dokončení celé lokality. Mládě lze znovu vybarvit v líhni. Starší uložený pokrok zůstává zachovaný. Testy ověřují všech 84 odměn, obnovení po zavření a importu a návaznost na další úkol po vybarvení.
 
 Plesiosaurus se v úloze vynořuje pro vzduch; možnosti ukazují stejné zvíře v odlišných prostředích. Teplo z peří ilustruje opeřený dinosaurus ve sněhu. Podklady: [MNHN – plesiosauři a pliosauři](https://www.mnhn.fr/fr/plesiosaures-et-pliosaures), [Natural History Museum – peří velociraptora](https://www.nhm.ac.uk/discover/velociraptor-facts.html).
 
 ## Návaznost starších rozšíření
 
-Každá lokalita má nyní osmnáct zastavení. Původních dvanáct zůstává ve stejném pořadí; za šestý úkol se stále získává nástroj. Starší uložené hry tak neztrácejí předměty, mláďata ani otevřené cesty a mohou pokračovat novými zastaveními. Dokončení celé lokality nyní vyžaduje osmnáct úkolů. Muzeum se odemyká po základním prozkoumání všech předchozích lokalit.
+Každá lokalita má nyní osmnáct zastavení. Původních dvanáct zůstává ve stejném pořadí; za šestý úkol se stále získává nástroj. Starší uložené hry tak neztrácejí předměty, mláďata ani splněné úkoly a mohou pokračovat novými zastaveními. Dokončení celé lokality nyní vyžaduje osmnáct úkolů. Muzeum se odemyká po úplném dokončení všech předchozích lokalit.
 
 - **Labyrinty T-rexe:** předem naplánovaná řada šipek, jedna šipka na políčko. Mřížky 3×3, 4×4 a 5×5 podle obtížnosti; řešení mají 4–6, 6–10 a 10–16 kroků a nejméně dvě změny směru. Po spuštění hra ukazuje jednotlivé kroky. Zeď zastaví pohyb a zvýrazní chybnou šipku; nedokončená trasa nezíská odměnu. Šipky lze jednotlivě odstranit, vrátit nebo smazat. Odchod z úlohy ruší animaci i její případnou odměnu.
 - **Zrcadlení:** dítě samo doplní lístky na druhé straně osy. Kontrola vyžaduje celý správně zrcadlený vzor.
@@ -79,3 +79,10 @@ Vycházíme z oblastí, které veřejně uvádí [PORG pro zápis 2026/27 v Praz
 Česká průvodkyně používá rodilý ženský hlas [Microsoft cs-CZ-VlastaNeural](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=text-to-speech). Znovu vytvořené české klipy mají svižnější tempo a jemně vyšší hlas než předchozí edice, nové uvítání a povzbuzení. Nepoužíváme cizojazyčný mnohojazyčný hlas. Jde o syntetický hlas; jeho dojem je subjektivní a lze ho posoudit na ukázce v rodičovském nastavení.
 
 Nové regresní kontroly navíc ověřují české slabiky, správné prostorové vztahy, chybnou i rozpracovanou skládačku, prohazování bez duplikace dílků, odmítnutí přeskočené kreslicí trasy, dokončení více příběhů, čekání na celý poslech a přenos všech 56 mláďat ze starší edice. Ruční kontrola prohlížečem zahrnuje mobilní rozložení, skládání tlačítky a skutečné tahy po kreslicí cestičce.
+
+
+## Postup lokalitami · edice 5.1
+
+Lokality se odemykají v pořadí výpravy až po dokončení všech úkolů předchozí lokality. Při obnově starší rozehrané hry se kontroluje celý předchozí úsek výpravy, aby nezůstal přeskočený úkol ani ve vzdálenější lokalitě. Již získané nástroje, splněné úkoly a barvy mláďat zůstávají uložené.
+
+Vybarvení nově vylíhnutého mláděte navazuje přímo dalším úkolem ve stejné lokalitě. Když je lokalita hotová, následuje mapa; dítě si otevře nově dostupné místo. Rozpracovaná odměna uchovává také původní lokalitu, takže pokračování funguje po obnovení stránky i po importu zálohy. Samostatné přebarvování starších mláďat vrací do líhně. Ruční návrat na mapu umožňuje přestávku, ale neodemyká další lokality. Nástroj se stále získá za šestý úkol a jeho odměna předchází vybarvování.
