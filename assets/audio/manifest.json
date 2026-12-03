@@ -156,6 +156,18 @@
     "sha256": "b592f9a87e839676b74abdd7f051b533399ecb307a493a261240a9e76efd3c2f"
   },
   {
+    "key": "cs-CZ|Hurá, všechny úkoly jsou hotové! Tohle je tvoje nová výbava.",
+    "text": "Hurá, všechny úkoly jsou hotové! Tohle je tvoje nová výbava.",
+    "lang": "cs-CZ",
+    "voice": "cs-CZ-VlastaNeural",
+    "rate": "+0%",
+    "pitch": "+4Hz",
+    "file": "assets/audio/fe38aa9f23f9a78b.mp3",
+    "duration": 6.144,
+    "bytes": 49773,
+    "sha256": "b4b3d716c76250faf37adcee1c7e6e8bc31ac767094115c89c4c61eeb586ab58"
+  },
+  {
     "key": "cs-CZ|To nevadí! Zkusíme to spolu ještě jednou.",
     "text": "To nevadí! Zkusíme to spolu ještě jednou.",
     "lang": "cs-CZ",
@@ -1320,16 +1332,16 @@
     "sha256": "450fd20122c1de48e2c32d0d4faba5aac222ad079ddf17b74fbd16e76ba7e7f1"
   },
   {
-    "key": "cs-CZ|Otevře cestu do našeho pravěkého moře.",
-    "text": "Otevře cestu do našeho pravěkého moře.",
+    "key": "cs-CZ|Pomůže nám dýchat a pozorovat nálezy pod vodou.",
+    "text": "Pomůže nám dýchat a pozorovat nálezy pod vodou.",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "+0%",
     "pitch": "+4Hz",
-    "file": "assets/audio/8aabfbb3e9b6c6ce.mp3",
-    "duration": 3.48,
-    "bytes": 28461,
-    "sha256": "0b53ba13f77d9d0cbd8f10573b49cd26c509b8e3958e5d944c611f385d8a54c5"
+    "file": "assets/audio/b776d07ac1c92385.mp3",
+    "duration": 4.368,
+    "bytes": 35565,
+    "sha256": "242e2bb6923db0c2e217deb86b8c95ade0a2eb61353e68398f3fa7a022489af3"
   },
   {
     "key": "en-GB|diving kit",
@@ -3768,16 +3780,16 @@
     "sha256": "49975823e660c2e96eaa98b1578f73a671553c3b060e771a66f01d2aa0ac35cf"
   },
   {
-    "key": "cs-CZ|Potápěčská výbava: Otevře cestu do našeho pravěkého moře.",
-    "text": "Potápěčská výbava: Otevře cestu do našeho pravěkého moře.",
+    "key": "cs-CZ|Potápěčská výbava: Pomůže nám dýchat a pozorovat nálezy pod vodou.",
+    "text": "Potápěčská výbava: Pomůže nám dýchat a pozorovat nálezy pod vodou.",
     "lang": "cs-CZ",
     "voice": "cs-CZ-VlastaNeural",
     "rate": "+0%",
     "pitch": "+4Hz",
-    "file": "assets/audio/10d78ddab3230be4.mp3",
-    "duration": 5.208,
-    "bytes": 42285,
-    "sha256": "9e275e7e1840912c23f80b5667acf9e8c12e5fe2ca2afd1d68e5774f6678cd2d"
+    "file": "assets/audio/a2523fb0b42b9255.mp3",
+    "duration": 6.0,
+    "bytes": 48621,
+    "sha256": "b5bbc8a09a3dde3d6e06da912a4ef14594887dee66c92bc55e73aadd0832c2fb"
   },
   {
     "key": "cs-CZ|Co ochrání křehký nález při převozu?",

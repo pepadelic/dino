@@ -5,11 +5,11 @@
 - 14 lokalit, 252 zastavení a 24 typů úkolů s generovanými variantami.
 - Výchozí obtížnost Badatel (6+), dále První stopy (4–5) a Velká výzva (7+).
 - Řady, počítání s vejci, písmena, rozdíly, dějové řazení, třídění podle vlastností, matice, paměť, stíny, nářadí a příroda.
-- Osm nástrojů pomáhá na návazných výpravách. Další lokalita se odemkne po splnění všech 18 úkolů předchozí lokality. Za každé tři nové úkoly se líhne dinosauří kamarád.
+- Osm nástrojů je odměnou za dokončení celého místa a pomáhá na návazných výpravách. Další lokalita se odemkne po splnění všech 18 úkolů předchozí lokality. Za každé tři nové úkoly se líhne dinosauří kamarád.
 - Anglické slovíčko je součástí běžných úkolů, s hlasovým přehráním. Každá lokalita navíc obsahuje dva aktivní poslechové úkoly: slovo → obrázek, barva + předmět, ve vyšší obtížnosti také počet. Obrázková nápověda vysvětluje význam. Český pokyn a anglické zadání přehrává každý svůj jazykový hlas.
 - Pokrok se ukládá v localStorage. Záloha a obnova JSON v rodičovském nastavení.
 - Bez účtu, reklam, analytických skriptů, knihoven nebo externích obrazových zdrojů.
-- 386 pevných hlasových nahrávek: česká Kora (319) a anglická slovíčka a spojení (67). Krátké konverzační pokyny, sjednocená hlasitost, opakování a zastavení. Během hry se nepoužívá hlasový generátor zařízení.
+- 387 pevných hlasových nahrávek: česká Kora (319) a anglická slovíčka a spojení (67). Krátké konverzační pokyny, sjednocená hlasitost, opakování a zastavení. Během hry se nepoužívá hlasový generátor zařízení.
 - Vlastní velké vektorové ilustrace nástrojů, předmětů, navigace a dějových obrázků; vzhled nezávisí na emoji fontu telefonu.
 
 ## Spuštění a sestavení
@@ -52,13 +52,13 @@ Plesiosaurus se v úloze vynořuje pro vzduch; možnosti ukazují stejné zvíř
 
 ## Návaznost starších rozšíření
 
-Každá lokalita má nyní osmnáct zastavení. Původních dvanáct zůstává ve stejném pořadí; za šestý úkol se stále získává nástroj. Starší uložené hry tak neztrácejí předměty, mláďata ani splněné úkoly a mohou pokračovat novými zastaveními. Dokončení celé lokality nyní vyžaduje osmnáct úkolů. Muzeum se odemyká po úplném dokončení všech předchozích lokalit.
+Každá lokalita má nyní osmnáct zastavení. Původních dvanáct zůstává ve stejném pořadí; od edice 5.2 se nový nástroj získává až po dokončení všech osmnácti úkolů. Starší uložené hry tak neztrácejí předměty, mláďata ani splněné úkoly a mohou pokračovat novými zastaveními. Dokončení celé lokality nyní vyžaduje osmnáct úkolů. Muzeum se odemyká po úplném dokončení všech předchozích lokalit.
 
 - **Labyrinty T-rexe:** předem naplánovaná řada šipek, jedna šipka na políčko. Mřížky 3×3, 4×4 a 5×5 podle obtížnosti; řešení mají 4–6, 6–10 a 10–16 kroků a nejméně dvě změny směru. Po spuštění hra ukazuje jednotlivé kroky. Zeď zastaví pohyb a zvýrazní chybnou šipku; nedokončená trasa nezíská odměnu. Šipky lze jednotlivě odstranit, vrátit nebo smazat. Odchod z úlohy ruší animaci i její případnou odměnu.
 - **Zrcadlení:** dítě samo doplní lístky na druhé straně osy. Kontrola vyžaduje celý správně zrcadlený vzor.
 - **Příprava hnízda:** dítě přidává a odebírá vejce podle obrázkového zadání; vyšší obtížnost přidává početní operace.
 - **Světadíly:** šest světadílů v českém školním členění (Amerika společně, Austrálie a Oceánie společně). Menší děti přiřazují tvar ke zvýrazněné části světa; další úrovně vybírají mapu podle názvu. Úkoly u skutečných nalezišť míří na jejich světadíl. Nápověda ukáže tvar i název, po vyřešení se správný název přečte.
-- **Nástroje:** samostatná odměnová obrazovka ukazuje předmět, jeho použití a místa, kde pomůže. Poté následuje líhnutí a vybarvení, pokud je dítě získalo zároveň. Rozpracovaná nástrojová odměna se ukládá. Batoh obsahuje pouze získané předměty, včetně obrázkového vysvětlení a cest, kde je použít.
+- **Nástroje:** samostatná odměnová obrazovka ukazuje předmět, jeho použití a místa, kde pomůže. Poté následuje líhnutí a vybarvení, pokud je dítě získalo zároveň. Rozpracovaná nástrojová odměna se ukládá. Batoh obsahuje pouze získané předměty, včetně obrázkového vysvětlení použití. Cestování patří na mapu.
 
 Testy navíc ověřují 360 labyrintů, průchodnost a symetrii zdí, plánování bez pohybu, neúplnou i příliš dlouhou cestu, přerušení animace, chybný zrcadlový vzor, hranice počtů vajec, geografické přiřazení nalezišť a kompatibilitu starého pokroku.
 
@@ -85,4 +85,11 @@ Nové regresní kontroly navíc ověřují české slabiky, správné prostorov�
 
 Lokality se odemykají v pořadí výpravy až po dokončení všech úkolů předchozí lokality. Při obnově starší rozehrané hry se kontroluje celý předchozí úsek výpravy, aby nezůstal přeskočený úkol ani ve vzdálenější lokalitě. Již získané nástroje, splněné úkoly a barvy mláďat zůstávají uložené.
 
-Vybarvení nově vylíhnutého mláděte navazuje přímo dalším úkolem ve stejné lokalitě. Když je lokalita hotová, následuje mapa; dítě si otevře nově dostupné místo. Rozpracovaná odměna uchovává také původní lokalitu, takže pokračování funguje po obnovení stránky i po importu zálohy. Samostatné přebarvování starších mláďat vrací do líhně. Ruční návrat na mapu umožňuje přestávku, ale neodemyká další lokality. Nástroj se stále získá za šestý úkol a jeho odměna předchází vybarvování.
+Vybarvení nově vylíhnutého mláděte navazuje přímo dalším úkolem ve stejné lokalitě. Když je lokalita hotová, následuje mapa; dítě si otevře nově dostupné místo. Rozpracovaná odměna uchovává také původní lokalitu, takže pokračování funguje po obnovení stránky i po importu zálohy. Samostatné přebarvování starších mláďat vrací do líhně. Ruční návrat na mapu umožňuje přestávku, ale neodemyká další lokality. Od edice 5.2 se nový nástroj získá za dokončení celé lokality a jeho odměna předchází poslednímu vybarvování.
+
+
+## Výbava za dokončenou výpravu · edice 5.2
+
+Nová výbava se uděluje jen jednou, po splnění všech 18 úkolů příslušné lokality. Průběžnou odměnou zůstává mládě a vybarvování za každé tři nové úkoly. Mapa ukazuje počet hotových úkolů a nástroj jako odměnu za celé místo. Závěrečné předání ukazuje hotovou lokalitu, nástroj a obrázek jeho použití. Po uložení do batohu následuje poslední mládě, vybarvení a mapa.
+
+Vlastnictví výbavy se ukládá v `earnedTools`. Staré zálohy bez tohoto pole jednorázově převezmou nástroje podle původní hranice šesti úkolů; nové uložené hry už z tohoto počtu žádný nástroj nezískají. Import, obnovení stránky ani opakované hraní nevytvoří další odměnu. Výbava neovlivňuje přístup do lokalit. Batoh ukazuje jen získané předměty a jejich použití, bez tlačítek vedoucích do dalších lokalit; pokračování míří na první dostupný nedokončený úkol.

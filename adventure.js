@@ -27,8 +27,14 @@ const TOOL_GUIDE={
  lens:{short:'Lupa nám zvětší drobné stopy.',label:'Malá stopa → velký detail'},
  compass:{short:'Kompas nám pomůže najít směr.',label:'Rozcestí → správný směr'}
 };
-function toolDestinations(key){return LOCATIONS.map((l,i)=>({...l,index:i})).filter(l=>l.needs.includes(key));}
-function toolReward(key=state.pendingTool){if(!TOOLS[key]||!hasTool(key))return;leave();view='tool-reward';draw(`<section class="tool-discovery pop"><div class="task-heading"><h1>Nový nástroj!</h1>${koraButton()}</div><div class="tool-trophy">${iconArt(TOOLS[key].icon)}</div><h2>${TOOLS[key].name}</h2>${toolScene(key)}<p class="tool-purpose">${TOOL_GUIDE[key].short}</p><div class="tool-unlocks"><h3>Pomůže nám tady</h3>${toolDestinations(key).map(l=>`<div><span>${iconArt(l.icon)}</span><strong>${l.title}</strong></div>`).join('')}</div><div class="task-actions">${btn('🎒 Do batohu!','tool-collect','primary play-button')}</div></section>`);if(state.sound)playNarration([NARRATION.newTool,TOOLS[key].name+'.',TOOL_GUIDE[key].short]);}
+function toolRewardNarration(key=state.pendingTool){const origin=LOCATIONS.findIndex(l=>l.reward===key);return [origin>=0&&state.done[origin]===SITE_STEPS?NARRATION.toolEarned:NARRATION.newTool,TOOLS[key].name+'.',TOOL_GUIDE[key].short];}
+function toolReward(key=state.pendingTool){
+ if(!TOOLS[key]||!hasTool(key))return;
+ leave();view='tool-reward';
+ const origin=LOCATIONS.findIndex(l=>l.reward===key),complete=origin>=0&&state.done[origin]===SITE_STEPS;
+ draw(`<section class="tool-discovery pop"><div class="task-heading"><h1>${complete?'Výprava splněna!':'Tvůj nástroj!'}</h1>${koraButton()}</div>${complete?`<p class="tool-completion">✓ ${LOCATIONS[origin].title} · ${SITE_STEPS}/${SITE_STEPS}</p>`:''}<div class="tool-trophy">${iconArt(TOOLS[key].icon)}</div><h2>${TOOLS[key].name}</h2>${toolScene(key)}<p class="tool-purpose">${TOOL_GUIDE[key].short}</p><div class="task-actions">${btn('🎒 Do batohu!','tool-collect','primary play-button')}</div></section>`);
+ if(state.sound)playNarration(toolRewardNarration(key));
+}
 function collectTool(){if(view!=='tool-reward'||!state.pendingTool)return;state.pendingTool=null;save();if(lastReward&&session&&task){view='reward';reward();if(state.sound)playNarration(rewardNarration());}else if(state.pendingBaby!==null)babyPainter(state.pendingBaby);else map();}
 function adventureAction(action,id){
  if(action==='read-continent'&&task?.type==='geography'&&['task','reward'].includes(view)){speak(CONTINENTS[task.continent].name,'cs-CZ',true);return true}

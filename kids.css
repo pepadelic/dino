@@ -138,3 +138,7 @@ button:focus-visible,[data-trace]:focus-visible{outline:4px solid #9c68d1;outlin
 }
 @media(prefers-reduced-motion:reduce){.choice{transition:none}.choice:hover:not(:disabled),.puzzle-piece.selected{transform:none}}
 .task-card .btn:disabled{background:#e6edf2;border-color:#d5e1e8;color:#6f8292;box-shadow:0 3px 0 #d5e1e8;cursor:default;opacity:.65}
+
+/* Tools celebrate a completed location; travelling stays on the map. */
+.tool-completion{display:inline-block;margin:14px 0 5px;padding:10px 16px;border-radius:18px;background:#dff2ca;font-weight:800;color:#285346}
+.site-progress{font-weight:800;margin:8px 0;color:#365c4a}.bag-continue{margin-bottom:24px}

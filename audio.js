@@ -12,4 +12,4 @@ async function playNarration(parts,lang='cs-CZ',force=false){if(!state.sound&&!f
  if(token===audioGeneration){narrationActive=false;narratorAudio.onended=null;narratorAudio.onerror=null;syncVoiceUI();}return true;
 }
 function speak(text,lang='cs-CZ',force=false){return playNarration([text],lang,force);}
-function narrate(){if(view==='tool-reward')return playNarration([NARRATION.newTool,TOOLS[state.pendingTool].name+'.',TOOL_GUIDE[state.pendingTool].short],'cs-CZ',true);if(view==='task')return playTaskVoice(true);if(view==='reward')return playNarration(rewardNarration(),'cs-CZ',true);return speak(NARRATION[view]||NARRATION.map,'cs-CZ',true);}
+function narrate(){if(view==='tool-reward')return playNarration(toolRewardNarration(),'cs-CZ',true);if(view==='task')return playTaskVoice(true);if(view==='reward')return playNarration(rewardNarration(),'cs-CZ',true);return speak(NARRATION[view]||NARRATION.map,'cs-CZ',true);}
